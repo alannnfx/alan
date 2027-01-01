@@ -1,9 +1,9 @@
-/** Ghostwriting: big two-line title, two lead lines, an aside, then two ruled lists. No cards, no chips, no icons. */
+/** Launch posts: big two-line title, two lead lines, an aside, then two ruled lists (what i write, how it works). */
 import { useEffect, useRef } from "react";
-import { ghostwriting as g } from "../content";
+import { launchPosts as g } from "../content";
 import { lineReveal, rise } from "../motion";
 
-export default function Ghostwriting() {
+export default function LaunchPosts() {
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
     const r = root.current!;
@@ -13,11 +13,11 @@ export default function Ghostwriting() {
     return () => c.forEach((f) => f());
   }, []);
   return (
-    <section ref={root} className="gw" id="ghostwriting">
+    <section ref={root} className="gw" id="launch-posts">
       <div className="shead shead--wide grid"><span className="meta">{g.label}</span><h2 data-reveal>{g.title[0]}<br />{g.title[1]}</h2></div>
       <div className="gw__intro grid">
         {g.body.map((b) => <p key={b} data-reveal>{b}</p>)}
-        <p className="gw__aside" data-reveal>{g.privacy}<br />{g.feedback}</p>
+        <p className="gw__aside" data-reveal>{g.feedback}</p>
       </div>
       <div className="gw__cols grid">
         <div className="gw__writes"><span className="meta">{g.writesLabel}</span><ul>{g.writes.map((w) => <li key={w}>{w}</li>)}</ul></div>

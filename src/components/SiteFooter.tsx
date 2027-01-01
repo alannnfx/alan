@@ -1,11 +1,11 @@
 /**
- * Footer, Kitlink style, flipped to bone: CTA row with two magnetic buttons, four link columns, the giant "alan"
+ * Footer, flipped to bone: CTA row with two magnetic buttons, four link columns, the giant "alan"
  * wordmark (letters rise once), then the real engraved crowd-at-computers loop recoloured ink on bone.
  * Video rules: plain <video muted loop playsInline>, preload none, plays only while near view (IO 400 px margin),
  * no transform, filter, blend or parallax on it. Reduced motion: the poster jpg only. A 18% bone gradient sits ABOVE it.
  */
 import { useEffect, useRef, useState } from "react";
-import { contact, nav, profile, about } from "../content";
+import { contact, nav, profile } from "../content";
 import { magnetic, charRise, reduced, lineReveal, rise } from "../motion";
 
 export default function SiteFooter() {
@@ -34,7 +34,6 @@ export default function SiteFooter() {
       <div className="foot__cols grid">
         <div><span className="meta">{contact.columns.index}</span>{nav.map((n) => <a key={n.href} className="ulink" href={n.href}>{n.label}</a>)}</div>
         <div><span className="meta">{contact.columns.socials}</span><a className="ulink" href={profile.links.x} {...ext}>x {profile.handle}</a><a className="ulink" href={profile.links.telegram} {...ext}>telegram @Alan_Earn</a><a className="ulink" href={profile.links.telegramChannel} {...ext}>telegram channel</a></div>
-        <div><span className="meta">{contact.columns.kitlink}</span><a className="ulink" href={about.kitlink.url} {...ext}>kitlink.in</a><a className="ulink" href={`mailto:${about.kitlink.email}`}>{about.kitlink.email}</a></div>
         <div className="foot__email"><span className="meta">{contact.columns.email}</span><a className="ulink" href={`mailto:${profile.links.email}`}>{profile.links.email}</a></div>
       </div>
       <p ref={word} className="foot__word" aria-hidden="true">{profile.name}</p>

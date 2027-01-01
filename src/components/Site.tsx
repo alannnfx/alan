@@ -5,7 +5,10 @@ import NavPill from "./NavPill";
 import Hero from "./Hero";
 import Statement from "./Statement";
 import WorksCarousel from "./WorksCarousel";
-import Ghostwriting from "./Ghostwriting";
+import LaunchPosts from "./LaunchPosts";
+import DitherBand from "./DitherBand";
+import Cover from "./Cover";
+import Flow from "./Flow";
 import About from "./About";
 import SiteFooter from "./SiteFooter";
 import { smoothScroll } from "../motion";
@@ -20,9 +23,12 @@ export default function Site({ skipPreloader = false }: { skipPreloader?: boolea
       <NavPill />
       <main>
         <Hero ready={ready} />
+        <DitherBand />
         <Statement />
         <WorksCarousel />
-        <Ghostwriting />
+        <Cover />
+        <Flow />
+        <LaunchPosts />
         <About />
       </main>
       <SiteFooter />

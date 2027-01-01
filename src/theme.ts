@@ -10,14 +10,15 @@ const KEY = "alan-theme";
 
 /** Colours the canvases need as numbers. Keep in sync with tokens.css. */
 export const palette = {
-  dark: { bg: "#0B0B0A", fg: "#ECEAE4", mute: "#3A3A37", dot: "#2E2E2B", signal: "#5B7CFF" },
-  light: { bg: "#F4F4F2", fg: "#0B0B0A", mute: "#A9A8A2", dot: "#C9C8C2", signal: "#2F4FE0" },
+  dark: { bg: "#111113", fg: "#ECEAE4", mute: "#3A3A3F", dot: "#2A2A30", signal: "#8494EE" },
+  // light: the portrait prints in deep navy dots on paper, the eye bar in periwinkle
+  light: { bg: "#FAF8F4", fg: "#1B2157", mute: "#B9B5AC", dot: "#DCD8D0", signal: "#6B7FE0" },
 } as const;
 
 const subs = new Set<() => void>();
 const root = () => document.documentElement;
 
-export const getTheme = (): Theme => (typeof document !== "undefined" && root().dataset.theme === "light" ? "light" : "dark");
+export const getTheme = (): Theme => (typeof document !== "undefined" && root().dataset.theme === "dark" ? "dark" : "light");
 
 function saved(): Theme | null {
   try { const v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : null; } catch { return null; }
@@ -54,4 +55,4 @@ const subscribe = (f: () => void) => {
   return () => { subs.delete(f); mq.removeEventListener("change", sys); };
 };
 
-export const useTheme = () => useSyncExternalStore(subscribe, getTheme, () => "dark" as Theme);
+export const useTheme = () => useSyncExternalStore(subscribe, getTheme, () => "light" as Theme);

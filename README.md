@@ -1,23 +1,28 @@
 # alan
 
-Portfolio of alan (@alannnfx): ghostwriter and building in AI.
+Portfolio of alan (@alannnfx): building in AI.
 
 Live: https://alann.site
 
 ## Design
 
-Type-led and monochrome, with one blue signal colour (#5B7CFF on dark, #2F4FE0 on light). Dark by default, with a
-light theme behind the half-filled disc in the top bar and the nav pill. The site follows the system setting until
-a visitor picks one, then remembers it. Built from the final portfolio kit (`PORTFOLIO_PROMPT_FINAL.md`).
+Warm paper (#FAF8F4), near-black ink, one accent: soft periwinkle (#6B7FE0) with a deep navy (#1B2157). Headings in
+Instrument Serif, everything else in Inter (both self-hosted in `public/media/fonts`). Thin cards, hairline borders,
+blue halftone accents. A dark theme sits behind the half-filled disc in the top bar and the nav pill; the site follows
+the system setting until a visitor picks one, then remembers it.
 
-- Preloader: a counter from 000 to 100, once per session
+- Preloader: a serif counter from 000 to 100, once per session
 - Hero: a framed top bar (name, sections, theme, let's talk), the line on the left, the bio lines and the telegram
   button on the right, and alan's photo as a halftone of dots rising out of a dot field (WebGL, background removed,
-  blue eye bar). A strip of the launches he wrote for runs along the bottom
+  blue eye bar), printed in navy dots on paper. A strip of the launches runs along the bottom
+- A dithered blue cloud band under the hero (WebGL, bayer dither, drifts slowly)
 - Statement: three lines that light up word by word as you scroll
 - Works: a conveyor of the 12 launches through a pillar with alan's pfp tile. Cards are grey drafts left of the
   pillar and turn into the real card as they cross it. Clicking the tile surges the conveyor
-- Ghostwriting, About (the same dot portrait instead of a photo, plus kitlink), then a bone footer with the giant `alan` wordmark and an engraved crowd video
+- What i cover: the eight categories of the launches in a 4 x 2 grid with line icons
+- How i post: copy, a checklist and a soft panel with a stack of real launches
+- Launch posts (what i write, how it works), About (the same dot portrait), then a bone footer with the giant serif
+  `alan` wordmark and an engraved crowd video
 
 Scroll motion, each once per visit: the hero copy drifts away while the dot portrait sinks back into the grid
 (scrubbed with the scroll), the works stage switches on (line, tile, stand, then the cards outward from the
@@ -44,7 +49,7 @@ The nav pill that appears after the hero is the only liquid glass on the site.
 | `tools/` | Python scripts that rebuild the halftone texture and the static fallbacks from the cutout pfp |
 | `public/media/` | Fonts, pfp files, ASCII posters and loops, footer video, logos, thumbnails |
 
-Testimonials: add real client quotes to `ghostwriting.testimonials` in `src/content.ts`. The block stays hidden
+Testimonials: add real client quotes to `launchPosts.testimonials` in `src/content.ts`. The block stays hidden
 while the list is empty.
 
 ## Run it

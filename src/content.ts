@@ -2,7 +2,7 @@
  * alann.site: every string on the site lives here. Full copy deck with sources: ../copy.md
  * Voice (from /brand voice rules measured on @alannnfx): lowercase line starts, short lines, no full stops at line
  * ends, colon labels ("note:"), no oxford comma, no em dashes, no ! ; … # * ~ symbols, no hype words.
- * Proper names keep their caps (AI, X, Claude, Kitlink in body is written "kitlink" on purpose, like Alan does).
+ * Proper names keep their caps (AI, X, Claude).
  * X numbers are real public metrics read 30 Nov 2026 (IST). Refresh at build time or keep showMetrics=false.
  */
 export const showMetrics = true; // views column in the works index. Set false if you can't refresh them.
@@ -11,8 +11,8 @@ export const profile = {
   name: "alan",
   handle: "@alannnfx",
   status: "open for ai launches",
-  // hero meta, bottom left. Source: X bio "ghostwriter and building in AI | connecting brands with creators"
-  meta: ["ghostwriter and building in AI", "connecting brands with creators", "founder of kitlink"],
+  // hero meta, right column. Source: X bio, positioning updated Jan 2027
+  meta: ["building in AI", "connecting brands with creators"],
   // hero h1 (small, under the giant name). Source: alann.site + his launch posts
   intro: "i help AI products get heard on X",
   marquee: "alan", // giant name, repeated in the hero marquee
@@ -34,7 +34,7 @@ export const profile = {
 
 export const nav = [
   { label: "work", href: "#work" },
-  { label: "ghostwriting", href: "#ghostwriting" },
+  { label: "what i do", href: "#what-i-do" },
   { label: "about", href: "#about" },
   { label: "contact", href: "#contact" },
 ];
@@ -229,21 +229,53 @@ export const worksCopy = {
   // rendered by WorksCarousel: a conveyor through the pfp tile, from Alan's reference video
 };
 
-export const ghostwriting = {
-  label: "ghostwriting",
+/** What i cover: the eight categories the launches above fall into, described from those launches. */
+export const cover = {
+  label: "what i cover",
+  title: "AI launches, in plain words",
+  items: [
+    { icon: "models", title: "models", text: "recursive, skyfall ai and elorian. coding, 3D design and vision models" },
+    { icon: "inference", title: "inference", text: "silk compute, lutheos and general compute. one api, long context" },
+    { icon: "robotics", title: "robotics", text: "voxel by tuesday labs. a home robot with some personality" },
+    { icon: "design", title: "design", text: "vyb by coco labs. AI design that keeps your real brand" },
+    { icon: "voice", title: "voice ai", text: "bland. turns a business website into an agent you can talk to" },
+    { icon: "video", title: "video", text: "vn.ai. characters, scenes and shots in one editor" },
+    { icon: "creative", title: "creative tools", text: "envato. change the light on a real photo until it looks right" },
+    { icon: "identity", title: "identity", text: "self. AI agents that shop for you without seeing your card" },
+  ],
+};
+
+/** Try it first: copy + checklist, and a card stack of real launches (slugs from works). */
+export const flow = {
+  label: "how i post",
+  title: ["i try it first,", "then i explain it"],
+  body: [
+    "i use every product myself before i post about it, so the post says what it actually does",
+    "then it goes out on my X in plain words",
+  ],
+  checks: [
+    { icon: "hands", text: "i use it myself first" },
+    { icon: "plain", text: "plain words, no jargon" },
+    { icon: "posted", text: "posted on my X" },
+    { icon: "reply", text: "i reply on telegram and X" },
+  ],
+  panel: { title: "launches", label: "this year", rows: ["lutheos", "", "silkcompute", "", "bland"], lift: 2 },
+};
+
+export const launchPosts = {
+  label: "launch posts",
   title: ["i write the posts", "you don't have time for"],
   body: [
     "founders building in AI send me what they're working on",
-    "i turn it into posts that sound like them, not like a press release",
+    "i turn it into posts people actually get, not a press release",
   ],
-  privacy: "most of my clients stay private, that's kind of the point",
   feedback: "they keep coming back, that's the feedback i care about most",
   writesLabel: "what i write",
   writes: ["founder posts", "launch posts", "product explainers", "weekly X presence"],
   howLabel: "how it works",
   how: [
     { n: "01", title: "we talk", text: "you tell me what you're building and who it's for" },
-    { n: "02", title: "i write", text: "drafts in your voice, short and clear" },
+    { n: "02", title: "i write", text: "drafts in plain words, short and clear" },
     { n: "03", title: "we post", text: "you approve, we ship, we keep tuning week by week" },
   ],
   // REAL QUOTES ONLY, with permission. Empty array hides the block.
@@ -256,22 +288,9 @@ export const about = {
   label: "about",
   title: "hey, i'm alan",
   body: [
-    "20, ghostwriter and building in AI", // X bio
+    "20, building in AI", // X bio
     "i started on X sharing AI finds, free tools and new models before most people heard of them",
-    "now i also run kitlink",
   ],
-  kitlink: {
-    label: "founder",
-    name: "kitlink",
-    url: "https://kitlink.in",
-    lines: [
-      "kitlink is an AI creator manager for launches on X",
-      "we work with a hand-picked group of AI creators",
-      "brands get the right voices on launch day, creators get real briefs",
-    ],
-    cta: "visit kitlink.in",
-    email: "business@kitlink.in",
-  },
 };
 
 export const contact = {
@@ -282,10 +301,9 @@ export const contact = {
   columns: {
     index: "index",
     socials: "socials",
-    kitlink: "kitlink",
     email: "email",
   },
-  meta: ["ghostwriter and building in AI", "back to top"],
+  meta: ["building in AI", "back to top"],
 };
 
 export const preloader = { word: "alan", note: "loading" };

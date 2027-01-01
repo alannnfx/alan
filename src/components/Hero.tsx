@@ -7,6 +7,7 @@
 import { useEffect, useRef } from "react";
 import HalftonePortrait, { type Place } from "./HalftonePortrait";
 import ThemeToggle from "./ThemeToggle";
+import { Chevron } from "./Icon";
 import { profile, nav, contact, works, worksCopy } from "../content";
 import { marquee, lineReveal, heroExit } from "../motion";
 
@@ -48,7 +49,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         </div>
         <div className="hero__side">
           <ul>{profile.meta.map((m) => <li key={m}>{m}</li>)}</ul>
-          <a className="pill" href={contact.cta.href} {...ext}>{contact.cta.label}</a>
+          <a className="pill pill--solid" href={contact.cta.href} {...ext}>{contact.cta.label} <Chevron /></a>
         </div>
       </div>
 

@@ -20,7 +20,7 @@ sm = lambda a, b, x: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x
 mm = sm(.3, .7, m); fade = sm(.04, .34, v)
 inbar = (u > bar[0]) & (u < bar[0] + bar[2]) & (v > bar[1]) & (v < bar[1] + bar[3]) & (mm > .5)
 yy, xx = np.mgrid[0:PX, 0:PX]; d = np.hypot((xx + .5) / PX - .5, (yy + .5) / PX - .5)
-COL = {"dark": ((236, 234, 228), (91, 124, 255)), "light": ((11, 11, 10), (47, 79, 224))}
+COL = {"dark": ((236, 234, 228), (132, 148, 238)), "light": ((27, 33, 87), (107, 127, 224))}
 for name, inv in (("dark", 0), ("light", 1)):
     tn = t if not inv else 1 - t
     rmax = .48 if not inv else .43
