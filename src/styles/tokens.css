@@ -21,7 +21,6 @@
   --card:#FFFFFF; --card-line:#E6E2DA; --card-shadow:rgb(30 28 24/.12);
   --skel:#F4F2ED; --skel-line:#EAE6DF; --skel-bar:#E6E2DB;
   --signal-soft:#4B5FC8; --signal-rgb:107 127 224;
-  --tile-shadow:rgb(30 28 24/.22); --tile-ring:rgb(25 25 28/.04); --tile-ring-hi:rgb(25 25 28/.07); --tile-halo:rgb(107 127 224/.22);
   --glass-tint:rgb(253 252 250/.9);
   --btn-top:#3A3A3F; --btn-bot:#232327; --btn-edge:#17171A; --btn-fg:#FFFFFF;
   color-scheme:light;
@@ -64,7 +63,6 @@
   --card:#18181B; --card-line:#2A2A2F; --card-shadow:rgb(0 0 0/.6);
   --skel:#151517; --skel-line:#222226; --skel-bar:#242428;
   --signal-soft:#A9B4F5; --signal-rgb:132 148 238;
-  --tile-shadow:rgb(0 0 0/.7); --tile-ring:rgb(236 234 228/.05); --tile-ring-hi:rgb(236 234 228/.08); --tile-halo:rgb(132 148 238/.2);
   --glass-tint:rgb(34 34 38/.9);
   --btn-top:#F1EFEA; --btn-bot:#DCD9D2; --btn-edge:#C9C5BC; --btn-fg:#19191C;
   color-scheme:dark;

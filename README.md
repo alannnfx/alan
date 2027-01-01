@@ -13,12 +13,12 @@ the system setting until a visitor picks one, then remembers it.
 
 - Preloader: a serif counter from 000 to 100, once per session
 - Hero: a framed top bar (name, sections, theme, let's talk), the line on the left, the bio lines and the telegram
-  button on the right, and alan's blue pixel portrait standing in a dot field. On dark it sits in a white framed square. A strip of the launches runs along the bottom
+  button on the right, and alan's blue pixel portrait, cut out and standing straight on the dot field with a soft periwinkle glow. A strip of the launches runs along the bottom
 - Worked with: an endless rail of compact brand cards with official logos from `public/logos`, auto-moves, drags, swipes and snaps
 - A dithered blue cloud band (WebGL, bayer dither, drifts slowly)
 - Statement: three lines that light up word by word as you scroll
-- Works: a conveyor of the 12 launches through alan's portrait. Cards are grey drafts left of the beam and turn into
-  the real card as they cross it. Clicking the portrait surges the conveyor
+- Works: the 12 launches in mirrored slots around alan's portrait, every card a real launch. One row at a time moves a
+  slot outward, both sides together. Clicking the portrait surges all rows
 - What i cover: three topics, then the launches by topic in a 4 x 2 grid
 - How i post: copy, a checklist and a soft panel with a stack of real launches
 - What i posted lately: a rail of post cards
@@ -56,7 +56,7 @@ The nav pill that appears after the hero is the only liquid glass on the site.
 | `src/styles/site.css` | All section styles |
 | `src/theme.ts` | Light / dark switch and the colours the WebGL portraits use |
 | `src/components/` | One file per section, plus `PixelPortrait`, `DotField`, `ThemeToggle` and `LiquidGlass` |
-| `public/media/` | Fonts, portrait (`pfp/alan-blue.png`), footer video, logos, thumbnails |
+| `public/media/` | Fonts, portrait (`pfp/alan-cut.png, transparent`), footer video, logos, thumbnails |
 
 
 ## Run it

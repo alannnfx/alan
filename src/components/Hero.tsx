@@ -5,29 +5,27 @@
  */
 import { useEffect, useRef, useState } from "react";
 import DotField from "./DotField";
-import { crisp, GRID } from "./PixelPortrait";
-import { useTheme } from "../theme";
+import { crisp, GRID, PORTRAIT } from "./PixelPortrait";
 import ThemeToggle from "./ThemeToggle";
 import { Chevron } from "./Icon";
 import { profile, nav, contact, works, worksCopy } from "../content";
 import { marquee, lineReveal, heroExit, pixelRise } from "../motion";
 
-// light: the figure stands on the strip, its white background removed. dark: the same picture in a white framed square
-function figureSize(w: number, h: number, copyBottom: number, dark: boolean) {
+// the figure stands on the strip, straight on the page
+function figureSize(w: number, h: number) {
   const phone = w < 768, tablet = w <= 1024;
-  if (dark) return crisp(Math.max(200, Math.min(tablet ? h - copyBottom - 56 : h * 0.62, w - 40, 620)));
   return crisp(phone ? Math.min(w, h * 0.56) : tablet ? Math.min(h * 0.66, w * 0.9) : Math.min(h * 0.86, w * 0.46, 900));
 }
 
 export default function Hero({ ready }: { ready: boolean }) {
   const h1 = useRef<HTMLHeadingElement>(null), track = useRef<HTMLDivElement>(null), root = useRef<HTMLElement>(null);
-  const fig = useRef<HTMLDivElement>(null), dark = useTheme() === "dark";
+  const fig = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(0);
   useEffect(() => {
-    const r = root.current!, field = r.querySelector<HTMLElement>(".hero__field")!, copy = r.querySelector<HTMLElement>(".hero__side")!;
-    const fit = () => setSize(figureSize(field.clientWidth, field.clientHeight, copy.offsetTop + copy.offsetHeight + (copy.offsetParent as HTMLElement).offsetTop, dark));
-    fit(); const ro = new ResizeObserver(fit); ro.observe(field); ro.observe(copy); return () => ro.disconnect();
-  }, [dark]);
+    const field = root.current!.querySelector<HTMLElement>(".hero__field")!;
+    const fit = () => setSize(figureSize(field.clientWidth, field.clientHeight));
+    fit(); const ro = new ResizeObserver(fit); ro.observe(field); return () => ro.disconnect();
+  }, []);
   useEffect(() => (ready ? pixelRise(fig.current!) : undefined), [ready]);
   useEffect(() => (ready ? lineReveal(h1.current!, { scroll: false, delay: 0.15 }) : undefined), [ready]);
   useEffect(() => marquee(track.current!, 1.6), []);
@@ -39,7 +37,8 @@ export default function Hero({ ready }: { ready: boolean }) {
     <section ref={root} className="hero" id="home">
       <DotField className="hero__field" />
       <div ref={fig} className="hero__figure" style={size ? { width: size, height: size } : undefined}>
-        <img className="pixel" src={dark ? "/media/pfp/alan-blue.png" : "/media/pfp/alan-blue-cut.png"} width={GRID} height={GRID} alt="portrait of alan in blue pixels" fetchPriority="high" draggable={false} />
+        <span className="hero__glow" aria-hidden="true" />
+        <img className="pixel" src={PORTRAIT} width={GRID * 2} height={GRID * 2} alt="portrait of alan in blue pixels" fetchPriority="high" draggable={false} />
       </div>
       <div className="hero__frame" aria-hidden="true" />
 

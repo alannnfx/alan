@@ -1,4 +1,4 @@
-/** About: the blue pixel portrait in a white framed square, title and short lines. The picture builds up from the bottom once. */
+/** About: the blue pixel portrait in a framed square with the same soft glow, title and short lines. The picture builds up from the bottom once. */
 import { useEffect, useRef, useState } from "react";
 import PixelPortrait from "./PixelPortrait";
 import { about } from "../content";
