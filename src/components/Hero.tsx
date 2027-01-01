@@ -14,7 +14,7 @@ import { marquee, lineReveal, heroExit } from "../motion";
 // figure: rises from the strip, a touch right of centre so the hair clears the end of the headline
 const place: Place = (w, h) => {
   if (w < 768) { const size = Math.min(w * 1.08, h * 0.6); return { x: (w - size) / 2, y: h - size * 0.97, size }; }
-  if (w < 1024) { const size = Math.min(h * 0.66, w * 0.96); return { x: (w - size) / 2, y: h - size * 0.97, size }; }
+  if (w <= 1024) { const size = Math.min(h * 0.66, w * 0.96); return { x: (w - size) / 2, y: h - size * 0.97, size }; }
   const size = Math.min(h * 0.86, w * 0.48, 960);
   return { x: w * 0.61 - size / 2, y: h - size * 0.95, size };
 };
