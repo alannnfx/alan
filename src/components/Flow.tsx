@@ -25,7 +25,7 @@ export default function Flow() {
     <section ref={root} className="flow sec grid" aria-labelledby="flow-title">
       <div className="flow__copy">
         <span className="meta">{flow.label}</span>
-        <h2 id="flow-title" ref={h2} style={{ marginTop: 14 }}>{flow.title[0]}<br />{flow.title[1]}</h2>
+        <h2 id="flow-title" ref={h2} style={{ marginTop: 8 }}>{flow.title[0]}<br />{flow.title[1]}</h2>
         {flow.body.map((b) => <p key={b}>{b}</p>)}
         <ul className="checks">{flow.checks.map((c) => <li key={c.text}><Icon name={c.icon} />{c.text}</li>)}</ul>
       </div>

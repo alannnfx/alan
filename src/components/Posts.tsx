@@ -1,14 +1,21 @@
-/** What i posted lately: a rail of post cards, newest first. To add one, paste a line in src/posts.ts. */
+/** What i posted lately: a rail of post cards, in the order of the array. To add one, paste a line in src/posts.ts. */
 import { useEffect, useRef, useState } from "react";
 import Arrows from "./Arrows";
-import { POSTS } from "../posts";
+import { POSTS, type Post } from "../posts";
 import { posts as copy, profile } from "../content";
 import { lineReveal, rise } from "../motion";
 import { rail, type Rail } from "../scroller";
 
-const MON = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-const dateOf = (iso: string) => { const [, m, d] = iso.split("-").map(Number); return `${MON[m - 1]} ${d}`; };
-const list = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
+function Picture({ p }: { p: Post }) {
+  const [broken, setBroken] = useState(false);
+  if (!p.image || broken) return <span className="post__img post__img--none" aria-hidden="true" />;
+  return (
+    <span className="post__img">
+      <img src={p.image} alt="" loading="lazy" decoding="async" draggable={false} referrerPolicy="no-referrer" onError={() => setBroken(true)} />
+      {p.type === "video" && <span className="post__play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.8 8Z" /></svg><span className="sr-only">video</span></span>}
+    </span>
+  );
+}
 
 export default function Posts() {
   const h2 = useRef<HTMLHeadingElement>(null), ul = useRef<HTMLUListElement>(null), r = useRef<Rail | null>(null);
@@ -21,14 +28,15 @@ export default function Posts() {
   const ext = { target: "_blank", rel: "noopener noreferrer" };
   return (
     <section className="posts sec" id="posts" aria-labelledby="posts-title">
-      <div className="shead grid"><span className="meta">{copy.label}</span><h2 id="posts-title" ref={h2}>{copy.title}</h2><Arrows what="post" start={edge.start} end={edge.end} onStep={(d) => r.current?.step(d)} /></div>
+      <div className="shead grid"><span className="meta">{copy.label}</span><h2 id="posts-title" ref={h2}>{copy.title}</h2>{!(edge.start && edge.end) && <Arrows what="post" start={edge.start} end={edge.end} onStep={(d) => r.current?.step(d)} />}</div>
       <ul ref={ul} className="rail rail--posts" data-lenis-prevent-horizontal="" tabIndex={0} aria-label={copy.title}>
-        {list.map((p) => (
+        {POSTS.map((p) => (
           <li key={p.url}>
-            <a className={`post${p.image ? "" : " post--text"}`} href={p.url} {...ext}>
-              {p.image && <span className="post__img"><img src={p.image} alt="" loading="lazy" decoding="async" draggable={false} /></span>}
+            <a className="post" href={p.url} {...ext}>
+              <Picture p={p} />
+              <span className="post__date">{p.date}</span>
               <span className="post__text">{p.text}</span>
-              <span className="post__meta"><time dateTime={p.date}>{dateOf(p.date)}</time>{p.views != null && <span><b>{p.views.toLocaleString("en-US")}</b> views</span>}</span>
+              {p.views && <span className="post__meta"><span><b>{p.views}</b> views</span><span aria-hidden="true">↗</span></span>}
             </a>
           </li>
         ))}

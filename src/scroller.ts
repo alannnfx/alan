@@ -3,16 +3,16 @@
  * Native overflow scroll with CSS snap does the swiping (touch, trackpad, keyboard). On top of it:
  * mouse drag with a throw, arrow steps, and, for the brands, an endless loop that moves on one card at a time.
  * Auto-move waits while the pointer or focus is on the rail, for 8 s after any touch, when it's offscreen, and never
- * runs with reduced motion. The loop needs the cards rendered three times; it always rests on the middle set.
+ * runs with reduced motion. The loop needs the cards rendered `sets` times; it always rests on the second set.
  */
 import gsap from "gsap";
 import { reduced } from "./motion";
 
-type Opts = { loop?: boolean; auto?: number; onEdge?: (atStart: boolean, atEnd: boolean) => void };
+type Opts = { loop?: boolean; sets?: number; auto?: number; onEdge?: (atStart: boolean, atEnd: boolean) => void };
 export type Rail = { step: (dir: 1 | -1) => void; destroy: () => void };
 
-export function rail(el: HTMLElement, { loop = false, auto = 0, onEdge }: Opts = {}): Rail {
-  const kids = [...el.children] as HTMLElement[], n = loop ? kids.length / 3 : kids.length;
+export function rail(el: HTMLElement, { loop = false, sets = 3, auto = 0, onEdge }: Opts = {}): Rail {
+  const kids = [...el.children] as HTMLElement[], n = loop ? kids.length / sets : kids.length;
   const at = (i: number) => kids[i].offsetLeft - kids[0].offsetLeft;
   const max = () => el.scrollWidth - el.clientWidth;
   const nearest = (x: number) => { let b = 0; kids.forEach((_, i) => { if (Math.abs(at(i) - x) < Math.abs(at(b) - x)) b = i; }); return b; };

@@ -15,7 +15,7 @@ the system setting until a visitor picks one, then remembers it.
 - Hero: a framed top bar (name, sections, theme, let's talk), the line on the left, the bio lines and the telegram
   button on the right, and alan's photo as a halftone of dots rising out of a dot field (WebGL, background removed,
   blue eye bar), printed in navy dots on paper. A strip of the launches runs along the bottom
-- Worked with: an endless rail of big brand cards, auto-moves, drags, swipes and snaps
+- Worked with: an endless rail of compact brand cards with official logos from `public/logos`, auto-moves, drags, swipes and snaps
 - A dithered blue cloud band (WebGL, bayer dither, drifts slowly)
 - Statement: three lines that light up word by word as you scroll
 - Works: a conveyor of the 12 launches through a pillar with alan's pfp tile. Cards are grey drafts left of the
@@ -23,7 +23,7 @@ the system setting until a visitor picks one, then remembers it.
 - What i cover: three topics, then the launches by topic in a 4 x 2 grid
 - How i post: copy, a checklist and a soft panel with a stack of real launches
 - What i posted lately: a rail of post cards
-- Projects: one section per project, each with its own link, like alann.site/#gpu-engineering
+- Projects: one section per project, each with its own link, like alann.site/#games and alann.site/#gpu-engineering
 - About (the same dot portrait), then a bone footer with the giant serif
   `alan` wordmark and an engraved crowd video
 
@@ -38,7 +38,7 @@ The nav pill that appears after the hero is the only liquid glass on the site.
 | To add | Edit | How |
 |---|---|---|
 | a daily post | `src/posts.ts` | copy one line, paste it at the top, change url, date, text, image, views |
-| a project | `src/projects.ts` | copy one block, change the id, words and url |
+| a project or game | `src/projects.ts` | copy one block, change the id, words, picture and buttons |
 | a brand line or link | `src/brands.ts` | replace the [placeholder]. Placeholders show with `npm run dev` only |
 
 ## Stack

@@ -1,21 +1,17 @@
-/** One post card. views and image are optional: leave them out and the card still looks right. */
-export type Post = { url: string; date: string; text: string; image?: string; views?: number };
+/** One post card. image, views and type are optional: leave them out and the card still looks right. */
+export type Post = { url: string; date: string; text: string; image?: string; views?: string; type?: "video" | "images" };
 
 /**
- * ADD A POST: copy one line, paste it at the top, change the values. That's it.
+ * ADD A POST: copy one line, paste it at the top, change the values. The order here is the order on the site.
  *   url    link to the post on X
- *   date   "2027-01-31" (the newest date always shows first, whatever the order here)
- *   text   what the post says, one or two short lines
- *   image  optional. put the file in public/media/posts/ and write "/media/posts/name.webp"
- *   views  optional. a plain number, no commas
+ *   date   "jan 31, 2027"
+ *   text   what the post says. the card shows two lines
+ *   image  right-click the picture on X, copy its address
+ *   views  "2,352"
+ *   type   "video" puts a play icon on the picture
  */
 export const POSTS: Post[] = [
-  { url: "https://x.com/alannnfx/status/2126179965033222617", date: "2026-11-27", text: "deepseek and glm models through a single api, pay only for what you use", image: "/media/posts/lutheos.webp", views: 10362 },
-  { url: "https://x.com/alannnfx/status/2126009511165247867", date: "2026-11-26", text: "run kimi k3.1 pro, deepseek and glm with 1M context through one api", views: 8200 },
-  { url: "https://x.com/alannnfx/status/2112951299256058135", date: "2026-10-21", text: "a 40B coding model that runs on your macbook, your code stays on your machine", image: "/media/posts/recursive.webp", views: 3038 },
-  { url: "https://x.com/alannnfx/status/2112589160079048790", date: "2026-10-20", text: "AI design that uses your real logo, fonts and brand colors", image: "/media/posts/vyb.webp", views: 3267 },
-  { url: "https://x.com/alannnfx/status/2112570772141359576", date: "2026-10-20", text: "finally, a home robot with some personality", image: "/media/posts/tuesdaylabs.webp", views: 5591 },
-  { url: "https://x.com/alannnfx/status/2112247702872641680", date: "2026-10-19", text: "SKY-001 turns ideas into complex 3D designs for CAD and BIM", image: "/media/posts/skyfall.webp", views: 4779 },
-  { url: "https://x.com/alannnfx/status/2111147100969042319", date: "2026-10-16", text: "Glimpse reasons through images and videos, not just text", image: "/media/posts/elorian.webp", views: 4765 },
-  { url: "https://x.com/alannnfx/status/2110938942635925668", date: "2026-10-16", text: "pick a real photo, change the light, keep editing until it looks right", image: "/media/posts/envato.webp", views: 4575 },
+  { url: "https://x.com/alannnfx/status/2138940187912925584", date: "jan 1, 2027", text: "everyone wants to make 3D anime in 2027, nobody wants to learn Blender. so make claude code do it: 19 GitHub repos for every stage", image: "https://pbs.twimg.com/amplify_video_thumb/2138940058879270912/img/v2-MfI2lHwus1BlW.jpg", views: "694", type: "video" },
+  { url: "https://x.com/alannnfx/status/2138911176423821784", date: "jan 1, 2027", text: "i am begging you to learn these 20 robotics concepts in 2027", image: "https://pbs.twimg.com/media/Ha7v55ZaQAAd3c8.jpg", views: "756", type: "images" },
+  { url: "https://x.com/alannnfx/status/2138575765340058053", date: "dec 31, 2026", text: "steal this ai animation factory before everyone knows about it. opus 5.6 + kling 4.5 + nano banana 3 + higgsfield mcp", image: "https://pbs.twimg.com/media/Ha2_UN8aIAAdxmL.jpg", views: "2,352", type: "images" },
 ];

@@ -1,19 +1,52 @@
-export type Project = { id: string; title: string; text: string; button: string; url: string; seed: number };
+export type Card = {
+  label: string; title: string; text: string;
+  built?: string;                              // optional line on how it was made
+  image?: string;                              // optional picture. none = a blue dot pattern
+  seed?: number;                               // any number: picks a different dot pattern
+  slim?: boolean;                              // a short card without a picture
+  buttons: { text: string; url: string }[];    // url "" = the page isn't live yet, the button says so
+};
+export type Project = { id: string; cards: Card[] };
 
 /**
- * ADD A PROJECT: copy one { ... } block, paste it below, change the values.
- *   id      the link people share: id "robotics" gives alann.site/#robotics (lowercase, dashes, no spaces)
- *   title, text, button   the words on the page
- *   url     where the button goes. leave it "" while the page isn't live: the button then says it's coming soon
- *   seed    any number. it picks a different blue dot pattern for each project
+ * ADD A PROJECT: copy one { id, cards } block, paste it, change the values.
+ * id is the link people share: id "robotics" gives alann.site/#robotics (lowercase, dashes, no spaces)
  */
 export const PROJECTS: Project[] = [
   {
+    id: "games",
+    cards: [
+      {
+        label: "featured game",
+        title: "INFERNO: Volcano Escape",
+        text: "the mountain is blowing and the last helicopter is half a kilometre away. pick one of four routes and stay ahead of lava bombs, falling trees, rolling boulders and the ash cloud",
+        built: "built with opus 5.6 + three.js, zero game engine, 80.1M tokens in 6 hours, with my own launcher",
+        image: "https://pbs.twimg.com/amplify_video_thumb/2137782848451133440/img/F4eBcPfp8Za8zYT_.jpg",
+        seed: 2.9,
+        buttons: [
+          { text: "play", url: "https://vexelsgames.com" },
+          { text: "watch the build", url: "https://x.com/alannnfx/status/2137784019005898910" },
+        ],
+      },
+      {
+        label: "my game platform",
+        title: "vexels games",
+        text: "vexelsgames.com is my own game platform. free and paid 3D browser games, all built with AI and three.js",
+        slim: true,
+        buttons: [{ text: "explore vexels games", url: "https://vexelsgames.com" }],
+      },
+    ],
+  },
+  {
     id: "gpu-engineering",
-    title: "FREE gpu engineering roadmap for 2027",
-    text: "a free path into gpu engineering, one step at a time",
-    button: "open the roadmap",
-    url: "", // the roadmap page isn't live yet: put its address here, for example "/gpu/"
-    seed: 6.3,
+    cards: [
+      {
+        label: "free roadmap",
+        title: "FREE gpu engineering roadmap for 2027",
+        text: "a free path into gpu engineering, one step at a time",
+        seed: 6.3,
+        buttons: [{ text: "open the roadmap", url: "" }], // put the roadmap's address here when it's live, for example "/gpu/"
+      },
+    ],
   },
 ];

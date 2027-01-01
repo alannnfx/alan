@@ -41,7 +41,7 @@
 
   /* grid: 12 columns, full bleed */
   --cols:12; --gutter:20px; --margin:clamp(16px,2.2vw,32px);
-  --section-y:120px;   /* gap between sections: 120 desktop, 96 tablet, 72 phone */
+  --section-y:64px;    /* gap between sections: 64 desktop, 52 tablet, 40 phone */
 
   /* motion */
   --ease-out:cubic-bezier(.19,1,.22,1);      /* expo out */
@@ -49,8 +49,8 @@
   --ease-in-out:cubic-bezier(.77,0,.175,1);
   --dur-1:.35s; --dur-2:.6s; --dur-3:.9s; --dur-4:1.2s;
 }
-@media (max-width:1023px){:root{--section-y:96px}}
-@media (max-width:767px){:root{--cols:4;--gutter:12px;--section-y:72px;--margin:20px}}
+@media (max-width:1023px){:root{--section-y:52px}}
+@media (max-width:767px){:root{--cols:4;--gutter:12px;--section-y:40px;--margin:20px}}
 
 /* dark theme: same system on warm near-black. The footer stays bone in both themes. */
 [data-theme="dark"]{
