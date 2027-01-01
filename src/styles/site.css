@@ -304,10 +304,10 @@ main>.band{margin-top:var(--section-y)}
 }
 @media (prefers-reduced-motion:reduce){.dot{animation:none}.statement__text .w{opacity:1}}
 
-/* works: launches in mirrored slots around the portrait tile */
+/* works carousel: conveyor through the pfp tile */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .wc-stage{position:relative;isolation:isolate;height:440px;overflow:hidden; /* exact height is set in WorksCarousel from the rows */
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--edge,20px),#000 calc(100% - var(--edge,20px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--edge,20px),#000 calc(100% - var(--edge,20px)),transparent 100%)}
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 15%,#000 85%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 15%,#000 85%,transparent 100%)}
 .wc-glow{position:absolute;inset:0;background:radial-gradient(38% 55% at 50% 50%,rgb(var(--signal-rgb)/.16),transparent 70%);pointer-events:none}
 .wc-stage.is-off .wc-card{opacity:0}
 /* one parent, one centre line: beam and portrait are both left:50% + translateX(-50%). Beam under the cards, portrait on top */
@@ -323,7 +323,7 @@ main>.band{margin-top:var(--section-y)}
 .wc-logobtn:hover{filter:brightness(1.06);box-shadow:0 0 72px 12px rgba(107,127,224,.45)}
 .wc-logobtn.is-pressed{transform:scale(.94);filter:brightness(.94);transition-duration:.1s}
 .wc-card{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform;z-index:1;border-radius:calc(12px*var(--s,1));color:var(--fg);background:var(--card);box-shadow:0 0 0 1px var(--card-line),0 10px 24px -14px var(--card-shadow)}
-.wc-real{position:absolute;inset:0;border-radius:inherit;display:grid;align-items:center}
+.wc-real,.wc-skel{position:absolute;inset:0;border-radius:inherit;display:grid;align-items:center}
 .wc-real{grid-template-columns:auto 1fr auto;gap:calc(10px*var(--s,1));padding:0 calc(12px*var(--s,1)) 0 calc(10px*var(--s,1));}
 .wc-logo{width:calc(36px*var(--s,1));height:calc(36px*var(--s,1));border-radius:calc(8px*var(--s,1));background:#F5F3EF;box-shadow:inset 0 0 0 1px #ECE8E1;color-scheme:light;display:grid;place-items:center;overflow:hidden}
 .wc-logo img{width:62%;height:62%;object-fit:contain;color-scheme:light}
@@ -334,11 +334,13 @@ main>.band{margin-top:var(--section-y)}
 .wc-num{display:grid;justify-items:end;gap:3px}
 .wc-num b{font-weight:600;font-size:calc(15px*var(--s,1));letter-spacing:-.02em;color:var(--navy);font-variant-numeric:tabular-nums}
 .wc-num em{font-style:normal;margin-left:4px;padding:1px 5px;border-radius:999px;background:rgb(var(--signal-rgb)/.14);color:var(--signal-soft)}
+.wc-skel{grid-template-columns:calc(36px*var(--s,1)) 1fr .7fr;grid-template-rows:1fr 1fr;column-gap:calc(10px*var(--s,1));row-gap:calc(6px*var(--s,1));padding:calc(10px*var(--s,1));background:var(--skel)}
+.wc-skel span{background:var(--skel-bar);border-radius:4px}
+.sk-logo{grid-row:1/3;border-radius:calc(8px*var(--s,1))!important}
+.sk-a{grid-column:2;width:85%;height:calc(9px*var(--s,1));align-self:end}.sk-b{grid-column:2;grid-row:2;width:55%;height:calc(7px*var(--s,1))}
+.sk-c{grid-column:3;grid-row:1;height:calc(10px*var(--s,1));align-self:end}.sk-d{grid-column:3;grid-row:2;width:60%;height:calc(7px*var(--s,1));justify-self:end}
 .wc-card:focus-visible{outline:2px solid var(--signal)}
 .wc-hint{text-align:center;margin:8px 0 0}
 .wc-meta .wc-alt{display:none}
-/* narrow cards: logo, name, views under the name */
-.is-compact .wc-real{grid-template-columns:auto 1fr;gap:calc(8px*var(--s,1));padding:0 calc(8px*var(--s,1))}.is-compact .wc-num,.is-compact .wc-meta i:not(.wc-alt){display:none}
-.is-compact .wc-logo{width:calc(34px*var(--s,1));height:calc(34px*var(--s,1))}.is-compact .wc-meta b{font-size:calc(12.25px*var(--s,1));letter-spacing:-.02em}
-.is-compact .wc-meta .wc-alt{display:block;color:var(--navy);font-weight:600;font-size:calc(11.5px*var(--s,1))}
-@media (max-width:767px){.wc-logobtn{width:100px;height:100px;border-radius:22px;box-shadow:0 0 40px 2px rgba(107,127,224,.35)}.wc-beam{width:72px}}
+@media (max-width:767px){.wc-logobtn{width:100px;height:100px;border-radius:22px;box-shadow:0 0 40px 2px rgba(107,127,224,.35)}.wc-beam{width:72px}
+  .wc-real{grid-template-columns:auto 1fr}.wc-num,.wc-meta i:not(.wc-alt){display:none}.wc-meta .wc-alt{display:block;color:var(--navy);font-weight:600;font-size:11px}.wc-meta b{font-size:13px}}

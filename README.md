@@ -17,8 +17,8 @@ the system setting until a visitor picks one, then remembers it.
 - Worked with: an endless rail of compact brand cards with official logos from `public/logos`, auto-moves, drags, swipes and snaps
 - A dithered blue cloud band (WebGL, bayer dither, drifts slowly)
 - Statement: three lines that light up word by word as you scroll
-- Works: the 12 launches in mirrored slots around alan's portrait, every card a real launch. One row at a time moves a
-  slot outward, both sides together. Clicking the portrait surges all rows
+- Works: a conveyor of the 12 launches through alan's portrait. Cards are grey drafts left of the beam and turn into
+  the real card as they cross it. Clicking the portrait surges the conveyor
 - What i cover: three topics, then the launches by topic in a 4 x 2 grid
 - How i post: copy, a checklist and a soft panel with a stack of real launches
 - What i posted lately: a rail of post cards
