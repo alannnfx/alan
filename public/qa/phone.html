@@ -4,7 +4,7 @@ const q=new URLSearchParams(location.search),w=+(q.get('w')||390),h=+(q.get('h')
 if(th)localStorage.setItem('alan-theme',th);
 if(q.get('z'))document.getElementById('r').style.zoom=q.get('z');
 const log=(t)=>document.getElementById('log').textContent+=t+'\n';
-(async()=>{let html=await(await fetch(p)).text();
+(async()=>{await new Promise(r=>setTimeout(r,2500));let html=await(await fetch(p)).text();
  const patch=`<script>window.onerror=(m)=>parent.log('ERROR '+m);${rm?`const _m=window.matchMedia.bind(window);window.matchMedia=(s)=>/reduced-motion: *reduce/.test(s)?{matches:true,media:s,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:_m(s);`:''}<\/script>`;
  html=html.replace('<head>','<head>'+patch);
  if(rm){for(const m of [...html.matchAll(/<link[^>]+href="([^"]+\.css)"[^>]*>/g)]){let c=await(await fetch(m[1])).text();html=html.replace(m[0],()=>'<style>'+c.replace(/\(prefers-reduced-motion: *reduce\)/g,'all')+'</style>');}}
