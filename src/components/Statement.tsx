@@ -7,7 +7,7 @@ export default function Statement() {
   const p = useRef<HTMLParagraphElement>(null), proof = useRef<HTMLParagraphElement>(null);
   useEffect(() => { const a = wordScrub(p.current!), b = lineReveal(proof.current!); return () => { a(); b(); }; }, []);
   return (
-    <section className="statement grid" id="what-i-do" aria-label={statement.label}>
+    <section className="statement sec grid" id="what-i-do" aria-label={statement.label}>
       <span className="meta">{statement.label}</span>
       <p ref={p} className="statement__text">{statement.lines.map((l, i) => <span key={i}>{l}<br /></span>)}</p>
       <p ref={proof} className="statement__proof">{statement.proof}</p>

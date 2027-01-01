@@ -22,7 +22,7 @@ export default function Flow() {
   }, []);
   const p = flow.panel;
   return (
-    <section ref={root} className="flow grid" aria-labelledby="flow-title">
+    <section ref={root} className="flow sec grid" aria-labelledby="flow-title">
       <div className="flow__copy">
         <span className="meta">{flow.label}</span>
         <h2 id="flow-title" ref={h2} style={{ marginTop: 14 }}>{flow.title[0]}<br />{flow.title[1]}</h2>

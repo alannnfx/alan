@@ -41,6 +41,21 @@ export function smoothScroll() {
   return () => { gsap.ticker.remove(tick); lenis.destroy(); };
 }
 
+/** A link like alann.site/#gpu-engineering: start at the top, then glide to that section once the page is laid out. */
+export function openAtHash() {
+  const el = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (!el) return () => {};
+  let off = false;
+  const lenis = (window as any).__lenis as Lenis | undefined;
+  lenis?.scrollTo(0, { immediate: true, force: true });
+  Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]).then(() => setTimeout(() => {
+    if (off) return;
+    ScrollTrigger.refresh(); lenis?.resize();
+    if (lenis) lenis.scrollTo(el, { duration: 1.8 }); else el.scrollIntoView();
+  }, 350));
+  return () => { off = true; };
+}
+
 export function preloader(root: HTMLElement, onDone: () => void) {
   const count = root.querySelector<HTMLElement>("[data-count]")!, bar = root.querySelector<HTMLElement>("[data-bar]")!;
   if (reduced() || sessionStorage.getItem("pre")) { root.style.display = "none"; onDone(); return () => {}; }

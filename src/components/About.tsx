@@ -25,7 +25,7 @@ export default function About() {
     io.observe(img.current!); return () => io.disconnect();
   }, []);
   return (
-    <section className="about grid" id="about">
+    <section className="about sec grid" id="about">
       <div ref={img} className="about__img">
         <HalftonePortrait className="about__ht" place={place} cell={cell} fade={fade} eyeBar={profile.pfp.eyeBar} intro={seen} />
       </div>

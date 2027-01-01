@@ -12,7 +12,7 @@ export const profile = {
   handle: "@alannnfx",
   status: "open for ai launches",
   // hero meta, right column. Source: X bio, positioning updated Jan 2027
-  meta: ["building in AI", "connecting brands with creators"],
+  meta: ["building in AI", "i cover AI, engineering and game development"],
   // hero h1 (small, under the giant name). Source: alann.site + his launch posts
   intro: "i help AI products get heard on X",
   marquee: "alan", // giant name, repeated in the hero marquee
@@ -35,6 +35,8 @@ export const profile = {
 export const nav = [
   { label: "work", href: "#work" },
   { label: "what i do", href: "#what-i-do" },
+  { label: "posts", href: "#posts" },
+  { label: "projects", href: "#projects" },
   { label: "about", href: "#about" },
   { label: "contact", href: "#contact" },
 ];
@@ -47,8 +49,8 @@ export const statement = {
     "then i explain them in plain words",
     "so people actually get it",
   ],
-  // Source: X bio "works with 80+ AI brands". Alan's own public claim: confirm it is still true before shipping.
-  proof: "80+ AI brands have trusted me with their launch",
+  // Alan's own number, updated by him in Jan 2027
+  proof: "120+ AI and tech brands have trusted me with their launch",
 };
 
 export type Work = {
@@ -222,17 +224,23 @@ export const works: Work[] = [
 /** Older AI works from the current site that stay (crypto ones removed, see PROMPT section 2). */
 export const worksCopy = {
   label: "selected work",
-  title: "launches i wrote for",
+  title: "launches i covered",
   sub: "12 AI launches from this year: models, inference, robotics, design, voice and video",
   surgeLabel: "show more launches",
   hint: "click me",
   // rendered by WorksCarousel: a conveyor through the pfp tile, from Alan's reference video
 };
 
-/** What i cover: the eight categories the launches above fall into, described from those launches. */
+/** What i cover: three topics, then the eight categories the launches above fall into, described from those launches. */
 export const cover = {
   label: "what i cover",
-  title: "AI launches, in plain words",
+  title: "AI, engineering and games, in plain words",
+  topics: [
+    { icon: "models", title: "AI models & tools", text: "i test new ones, then explain what they actually do" },
+    { icon: "inference", title: "engineering", text: "GPU, robotics and hardware, plus free roadmaps to learn it" },
+    { icon: "game", title: "game development", text: "3D browser games with Three.js, and AI films" },
+  ],
+  launchesLabel: "the launches, by topic",
   items: [
     { icon: "models", title: "models", text: "recursive, skyfall ai and elorian. coding, 3D design and vision models" },
     { icon: "inference", title: "inference", text: "silk compute, lutheos and general compute. one api, long context" },
@@ -262,33 +270,17 @@ export const flow = {
   panel: { title: "launches", label: "this year", rows: ["lutheos", "", "silkcompute", "", "bland"], lift: 2 },
 };
 
-export const launchPosts = {
-  label: "launch posts",
-  title: ["i write the posts", "you don't have time for"],
-  body: [
-    "founders building in AI send me what they're working on",
-    "i turn it into posts people actually get, not a press release",
-  ],
-  feedback: "they keep coming back, that's the feedback i care about most",
-  writesLabel: "what i write",
-  writes: ["founder posts", "launch posts", "product explainers", "weekly X presence"],
-  howLabel: "how it works",
-  how: [
-    { n: "01", title: "we talk", text: "you tell me what you're building and who it's for" },
-    { n: "02", title: "i write", text: "drafts in plain words, short and clear" },
-    { n: "03", title: "we post", text: "you approve, we ship, we keep tuning week by week" },
-  ],
-  // REAL QUOTES ONLY, with permission. Empty array hides the block.
-  testimonials: [
-    // { quote: "[PASTE REAL CLIENT QUOTE]", name: "[NAME or 'founder, AI startup']", role: "[ROLE]" },
-  ] as { quote: string; name: string; role: string }[],
-};
+/** Section words only. The posts themselves are in src/posts.ts, projects in src/projects.ts, brands in src/brands.ts. */
+export const posts = { label: "daily posts", title: "what i posted lately", all: "see everything i post on X" };
+export const projects = { label: "projects", title: "things i made for you", soon: "page coming soon" };
+export const workedWith = { label: "brands", title: "worked with" };
 
 export const about = {
   label: "about",
   title: "hey, i'm alan",
   body: [
-    "20, building in AI", // X bio
+    "i'm 20, building in AI",
+    "i test new AI models and tools, and i cover AI, engineering and game development: 3D browser games, AI films and engineering roadmaps",
     "i started on X sharing AI finds, free tools and new models before most people heard of them",
   ],
 };

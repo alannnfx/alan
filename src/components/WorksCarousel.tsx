@@ -140,7 +140,7 @@ export default function WorksCarousel() {
   }, []);
 
   return (
-    <section className="works" id="work">
+    <section className="works sec" id="work">
       <div className="shead grid"><span className="meta">{worksCopy.label}</span><h2 ref={h2}>{worksCopy.title}</h2><p>{worksCopy.sub}</p></div>
       <div ref={stage} className="wc-stage">
         <div className="wc-glow" aria-hidden="true" />

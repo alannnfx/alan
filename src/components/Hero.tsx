@@ -1,7 +1,7 @@
 /**
  * Hero, laid out after the reference Alan sent (Nexara): a framed top bar (name / sections / theme + let's talk),
  * the line on the left with its first words dimmed, the three bio lines and the telegram button on the right,
- * the halftone portrait rising out of a dot field, and a strip of the launches he wrote for along the bottom.
+ * the halftone portrait rising out of a dot field, and a strip of the launches he covered along the bottom.
  * Copy is unchanged from content.ts. One moment on load: the line rises while the portrait's dots grow in.
  */
 import { useEffect, useRef } from "react";
@@ -14,8 +14,9 @@ import { marquee, lineReveal, heroExit } from "../motion";
 // figure: rises from the strip, a touch right of centre so the hair clears the end of the headline
 const place: Place = (w, h) => {
   if (w < 768) { const size = Math.min(w * 1.08, h * 0.6); return { x: (w - size) / 2, y: h - size * 0.97, size }; }
+  if (w < 1024) { const size = Math.min(h * 0.66, w * 0.96); return { x: (w - size) / 2, y: h - size * 0.97, size }; }
   const size = Math.min(h * 0.86, w * 0.48, 960);
-  return { x: w * 0.54 - size / 2, y: h - size * 0.95, size };
+  return { x: w * 0.61 - size / 2, y: h - size * 0.95, size };
 };
 const cell = (w: number) => (w < 768 ? 7 : w > 1800 ? 11 : 9);
 

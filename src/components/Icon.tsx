@@ -9,6 +9,7 @@ const P: Record<string, ReactElement> = {
   video: <><rect x="3" y="6" width="13" height="12" rx="2.5" /><path d="m16 10.5 5-3v9l-5-3" /></>,
   creative: <><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><circle cx="9" cy="10" r="1.7" /><path d="m4 17.5 5-4.5 4 3.5 3-2.5 4.5 3.5" /></>,
   identity: <><path d="M12 3 19.5 6v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6Z" /><path d="m9 12 2.2 2.2L15.5 10" /></>,
+  game: <><rect x="2.5" y="7" width="19" height="11" rx="5.5" /><path d="M8 10.5v4M6 12.5h4M15.2 11.3h.01M17.8 13.7h.01" /></>,
   hands: <><path d="M9.5 3.5h5M10.5 3.5v5.2L5 18.3a1.5 1.5 0 0 0 1.3 2.2h11.4a1.5 1.5 0 0 0 1.3-2.2L13.5 8.7V3.5" /><path d="M7.5 14h9" /></>,
   plain: <path d="M5 6.5h14M5 11.5h14M5 16.5h9" />,
   posted: <path d="M20.5 3.5 10 14M20.5 3.5 14 20.5l-4-6.5-6.5-4Z" />,
