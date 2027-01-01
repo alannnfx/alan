@@ -20,7 +20,7 @@ export default function PixelPortrait({ alt = "" }: { alt?: string }) {
   const [size, setSize] = useState(0);
   useEffect(() => {
     const box = img.current!.parentElement!;
-    const fit = () => setSize(crisp(box.clientWidth, "ceil"));
+    const fit = () => setSize(box.clientWidth < GRID ? box.clientWidth : crisp(box.clientWidth, "ceil")); // small tiles: whole picture, never cropped
     fit(); const ro = new ResizeObserver(fit); ro.observe(box); return () => ro.disconnect();
   }, []);
   return <img ref={img} className="pixel pixel--fill" src={PORTRAIT} width={GRID * 2} height={GRID * 2} alt={alt} draggable={false} decoding="async" style={size ? { width: size, height: size } : undefined} />;
