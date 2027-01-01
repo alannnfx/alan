@@ -13,22 +13,21 @@ the system setting until a visitor picks one, then remembers it.
 
 - Preloader: a serif counter from 000 to 100, once per session
 - Hero: a framed top bar (name, sections, theme, let's talk), the line on the left, the bio lines and the telegram
-  button on the right, and alan's photo as a halftone of dots rising out of a dot field (WebGL, background removed,
-  blue eye bar), printed in navy dots on paper. A strip of the launches runs along the bottom
+  button on the right, and alan's blue pixel portrait standing in a dot field. On dark it sits in a white framed square. A strip of the launches runs along the bottom
 - Worked with: an endless rail of compact brand cards with official logos from `public/logos`, auto-moves, drags, swipes and snaps
 - A dithered blue cloud band (WebGL, bayer dither, drifts slowly)
 - Statement: three lines that light up word by word as you scroll
-- Works: a conveyor of the 12 launches through a pillar with alan's pfp tile. Cards are grey drafts left of the
-  pillar and turn into the real card as they cross it. Clicking the tile surges the conveyor
+- Works: a conveyor of the 12 launches through alan's portrait. Cards are grey drafts left of the beam and turn into
+  the real card as they cross it. Clicking the portrait surges the conveyor
 - What i cover: three topics, then the launches by topic in a 4 x 2 grid
 - How i post: copy, a checklist and a soft panel with a stack of real launches
 - What i posted lately: a rail of post cards
 - Projects: one section per project, each with its own link, like alann.site/#games and alann.site/#gpu-engineering
-- About (the same dot portrait), then a bone footer with the giant serif
+- About (the same portrait), then a bone footer with the giant serif
   `alan` wordmark and an engraved crowd video
 
-Scroll motion, each once per visit: the hero copy drifts away while the dot portrait sinks back into the grid
-(scrubbed with the scroll), the works stage switches on (line, tile, stand, then the cards outward from the
+Scroll motion, each once per visit: the hero copy drifts away while the portrait dissolves from the top
+(tied to the scroll), the works stage switches on (line, tile, stand, then the cards outward from the
 centre), and lists, short copy and footer columns rise in as one wave. All of it lives in `src/motion.ts`.
 
 The nav pill that appears after the hero is the only liquid glass on the site.
@@ -56,9 +55,8 @@ The nav pill that appears after the hero is the only liquid glass on the site.
 | `src/styles/tokens.css` | Colours, type scale, grid, easing |
 | `src/styles/site.css` | All section styles |
 | `src/theme.ts` | Light / dark switch and the colours the WebGL portraits use |
-| `src/components/` | One file per section, plus `HalftonePortrait` (hero, works tile, About), `ThemeToggle` and `LiquidGlass` |
-| `tools/` | Python scripts that rebuild the halftone texture and the static fallbacks from the cutout pfp |
-| `public/media/` | Fonts, pfp files, ASCII posters and loops, footer video, logos, thumbnails |
+| `src/components/` | One file per section, plus `PixelPortrait`, `DotField`, `ThemeToggle` and `LiquidGlass` |
+| `public/media/` | Fonts, portrait (`pfp/alan-blue.png`), footer video, logos, thumbnails |
 
 
 ## Run it
@@ -71,5 +69,4 @@ npm run preview  # serve the build
 ```
 
 Reduced motion is respected everywhere: no smooth scroll, a still conveyor (a tile click steps one card), a still
-halftone frame, a still logo strip and the footer poster instead of video. Phones with little
-memory or few cores get pre-rendered images of both portraits instead of WebGL.
+dot field, a still logo strip and the footer poster instead of video.

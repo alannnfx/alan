@@ -1,51 +1,37 @@
 /**
- * WorksCarousel: the works section. A 1:1 port of the conveyor in Alan's reference video
- * (previews/reference-works-video.mp4, a Dropship SaaS hero): measured frame by frame with OpenCV, numbers below are converted from the 720 px video
- * (page area about 650 px wide) to a 1440 px viewport (x2.215) and then expressed relative to the stage width.
+ * Works: a conveyor of the 12 launches through alan's portrait (ported from his reference video).
  *
  * LAYOUT
- *  - Full-bleed stage under the section title. A vertical pillar sits at the centre: a thin signal line fading in
- *    from the top, a 76 px rounded tile on it, and a flared "trumpet" base down to the bottom edge.
- *  - The tile is Alan's real pfp, untinted black and white, cropped to the face and filling the tile edge to edge
- *    (assets/pfp/pfp-tile-256.webp and -512.webp). Neutral shadow and a faint bone halo on hover, no blue ring.
- *  - Three rows of cards run through the pillar. The middle row is flat, the top and bottom rows open outwards
- *    from the logo like a bow tie (y grows with |x| by 0.11, cards tilt +-7 deg following the row) and cards get up
- *    to 8% bigger towards the edges. Both ends fade out (mask 0 to 16% and 84 to 100%).
- *  - Cards move LEFT TO RIGHT. Left of the pillar every card is a muted skeleton (bars only). As a card crosses the
- *    pillar it is "scanned": the real card is revealed exactly at the pillar line (clip-path follows the line), so a
- *    card can be half skeleton, half real for a moment.
- *  - Real card (256 x 58 at 1440): logo tile 38 px, name, "category · date" in mono, the real X views in signal
- *    blue with a "views" label. Clicking a card opens Alan's launch post.
+ *  - The stage is the one parent. The beam (line + stand) and the portrait tile are both placed in it with
+ *    left:50% and translateX(-50%), so they share the same centre line at every width.
+ *  - Layers, back to front: glow, beam, cards, tile. The beam never crosses text.
+ *  - Three rows. The middle one is flat; the outer two open like a bow tie. The slope is the tangent of the tilt, so every
+ *    card lies exactly along its row, and the left half is the mirror of the right half: same tilt, same gap, same size.
+ *    The outer rows move in step, the middle one sits half a card off, so gaps and cards alternate evenly.
+ *  - Nothing is cut: the stage is as tall as the rows need (set here), and both ends fade out through a mask.
+ *  - Cards move left to right: grey drafts on the left, the real launch on the right. A card changes while it crosses the
+ *    beam: its bars fade out, then its text fades in, so text is never sliced. In the middle row the text waits until the
+ *    card has cleared the tile.
  *
- * MOTION (measured)
- *  - Idle drift: 74 px/s at 1440 (5.14% of stage width per second), constant, never stops.
- *  - Tile hover: brightness 1.06 and a faint bone halo grows over 0.35 s (in the video the logo lightens ~0.4 s before
- *    the click as the cursor rests on it).
- *  - Tile click: press scale 0.94 + darken for 0.1 s, release 0.35 s power3.out. At the same moment the conveyor
- *    surges: ramp 0.15 s (ease out) to 20.2x the idle speed (1,495 px/s at 1440), hold 0.77 s, then exponential
- *    decay (tau 0.22 s) back to idle. Click to back-at-idle about 1.45 s; about 1,500 px (5 cards) fly past.
- *    Clicking again during a surge restarts it from the current speed. Four clicks in the video, all identical.
- *  - No drag, no wheel, no snapping, no arrows, no counter: the tile is the only control (as in the reference).
- *  - Offscreen: paused (IntersectionObserver). Reduced motion: no drift, a tile click steps one card instantly.
+ * MOTION
+ *  - Idle drift: 5.14% of stage width per second. Tile click: press, then a surge to 20x for about 1.4 s.
+ *  - Offscreen: paused. Reduced motion: no drift, a tile click steps one card.
  */
 import { useEffect, useRef } from "react";
-import { works, worksCopy, profile } from "../content";
+import { works, worksCopy } from "../content";
 import { lineReveal, reduced, powerOn } from "../motion";
-import HalftonePortrait, { type Place } from "./HalftonePortrait";
-
-// the tile shows the same dot portrait as the hero, framed head and shoulders, on its own small dot grid
-const tilePlace: Place = (w, h) => { const size = w * 1.12; return { x: (w - size) / 2, y: h - size * 0.97, size }; };
-const tileCell = (w: number) => (w < 100 ? 2.5 : 3);
-const tileFade: [number, number] = [0, 0.16];
+import PixelPortrait from "./PixelPortrait";
 
 export const CONVEYOR = {
   idlePerW: 74 / 1440,      // px/s per px of stage width
-  surgeRatio: 1495 / 74,   // peak / idle
+  surgeRatio: 1495 / 74,    // peak / idle
   ramp: 0.15, hold: 0.77, tau: 0.22,
-  card: { w: 256, h: 58, gap: 34 },  // at 1440
-  rowStagger: [0.35, 0, -0.3], // x offset of top / middle / bottom row, in card pitches
-  rowGap: 86, slope: 0.11, tiltDeg: 7, edgeScale: 0.08,
+  card: { w: 256, h: 58, gap: 30 }, phone: { w: 204, h: 58, gap: 18 }, // px before scale
+  rowPos: [0, 0.5, 0],      // top / middle / bottom, in card pitches
+  rowGap: 106, tiltDeg: 5,
 };
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const ease = (v: number) => { const t = clamp01(v); return t * t * (3 - 2 * t); };
 
 const MON = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -55,7 +41,7 @@ function cardHTML(i: number) {
   const w = works[i];
   const m = w.metrics;
   return `<div class="wc-real"><span class="wc-logo"><img src="${w.logo}" alt="" loading="lazy" /></span>
-    <span class="wc-meta"><b>${w.name}</b><i>${w.category.toLowerCase()} · ${dateOf(w.date)}</i></span>
+    <span class="wc-meta"><b>${w.name}</b><i>${w.category.toLowerCase()} · ${dateOf(w.date)}</i><i class="wc-alt">${m ? fmt(m.views) : ""} views</i></span>
     <span class="wc-num"><b>${m ? fmt(m.views) : ""}</b><i>views</i></span></div>
     <div class="wc-skel" aria-hidden="true"><span class="sk-logo"></span><span class="sk-a"></span><span class="sk-b"></span><span class="sk-c"></span><span class="sk-d"></span></div>`;
 }
@@ -69,23 +55,27 @@ export default function WorksCarousel() {
   useEffect(() => {
     const st = stage.current!, btn = logo.current!, rm = reduced();
     const C = CONVEYOR;
-    let W = 0, s = 1, pitch = 0, N = 0, raf = 0, last = performance.now(), offset = 0, visible = true;
+    let W = 0, s = 1, cw = 0, ch = 0, pitch = 0, tile = 0, N = 0, raf = 0, last = performance.now(), offset = 0, visible = true;
+    const tan = Math.tan((C.tiltDeg * Math.PI) / 180), sin = Math.sin((C.tiltDeg * Math.PI) / 180);
     let surgeT = -1, surgeFrom = 0; // seconds since surge start, envelope value at (re)start
     type Slot = { el: HTMLAnchorElement; real: HTMLElement; skel: HTMLElement; idx: number; row: number; i: number; shift: number; pos: number };
     let slots: Slot[] = [];
 
     const build = () => {
       st.querySelectorAll(".wc-card").forEach((n) => n.remove()); slots = [];
-      // cards are 12 % larger than the reference so the wider stage reads at a glance
-      W = st.clientWidth; s = 1.12 * Math.max(0.72, Math.min(1.25, W / 1440)); if (W < 768) s = 0.8;
-      pitch = (C.card.w + C.card.gap) * s; N = Math.ceil(W / pitch) + 3;
+      W = st.clientWidth; const phone = W < 768, c = phone ? C.phone : C.card;
+      s = phone ? 0.9 : 1.12 * Math.max(0.82, Math.min(1.2, W / 1440));
+      cw = c.w * s; ch = c.h * s; pitch = cw + c.gap * s; tile = btn.offsetWidth;
+      N = Math.ceil(W / pitch) + 3; N += N % 2;              // even, so at rest the two halves mirror each other
+      // tall enough for the outer cards at the point where the mask has faded them out
+      st.style.height = `${Math.ceil(2 * (C.rowGap * s + tan * W * 0.47 + ch / 2 + (cw / 2) * sin) + 12)}px`;
       [-1, 0, 1].forEach((row, r) => {
         for (let i = 0; i < N; i++) {
           const a = document.createElement("a"); a.className = "wc-card"; a.target = "_blank"; a.rel = "noopener noreferrer";
           a.tabIndex = -1; a.setAttribute("aria-hidden", "true");
-          a.style.width = `${C.card.w * s}px`; a.style.height = `${C.card.h * s}px`; a.style.setProperty("--s", String(s));
+          a.style.width = `${cw}px`; a.style.height = `${ch}px`; a.style.setProperty("--s", String(s));
           st.appendChild(a);
-          slots.push({ el: a, real: a, skel: a, idx: -1, row, i, shift: r * 4, pos: [0.35, 0, -0.3][r] });
+          slots.push({ el: a, real: a, skel: a, idx: -1, row, i, shift: r * 4, pos: C.rowPos[r] });
         }
       });
       place(0);
@@ -106,17 +96,14 @@ export default function WorksCarousel() {
         const idx = (((sl.i + sl.shift - k * N) % works.length) + works.length * 1000) % works.length;
         if (idx !== sl.idx) { sl.idx = idx; sl.el.innerHTML = cardHTML(idx); sl.el.href = works[idx].post;
           sl.real = sl.el.querySelector(".wc-real")!; sl.skel = sl.el.querySelector(".wc-skel")!; }
-        const dx = x - cx, ax = Math.abs(dx), half = W / 2;
-        const sm = Math.min(1, ax / (80 * s)); const smooth = sm * sm * (3 - 2 * sm);
-        const y = cy + sl.row * C.rowGap * s + sl.row * C.slope * ax;
-        const rot = sl.row * Math.sign(dx) * C.tiltDeg * smooth;
-        const sc = 1 + C.edgeScale * Math.min(1, ax / half);
-        const w = C.card.w * s;
-        sl.el.style.transform = `translate3d(${x - w / 2}px, ${y - (C.card.h * s) / 2}px, 0) rotate(${rot}deg) scale(${sc})`;
-        // scan line: how much of the card (in its own px) lies left of the pillar
-        const L = Math.max(0, Math.min(w, (cx - (x - (w * sc) / 2)) / sc));
-        sl.real.style.clipPath = `inset(0 0 0 ${L}px)`; sl.skel.style.clipPath = `inset(0 ${w - L}px 0 0)`;
-        sl.el.style.pointerEvents = L >= w ? "none" : "auto";
+        const dx = x - cx, ax = Math.abs(dx);
+        const turn = ease(ax / (cw * 0.5)) * Math.sign(dx);   // the tilt flips smoothly while a card crosses the beam
+        const y = cy + sl.row * (C.rowGap * s + tan * ax), rot = sl.row * C.tiltDeg * turn;
+        sl.el.style.transform = `translate3d(${x - cw / 2}px, ${y - ch / 2}px, 0) rotate(${rot}deg)`;
+        // bars out before the crossing, text in after it. The middle row also waits for the tile
+        const from = sl.row === 0 ? tile / 2 + cw / 2 - 6 : cw * 0.02, over = sl.row === 0 ? cw * 0.18 : cw * 0.3;
+        sl.skel.style.opacity = String(ease((-dx - from) / over)); sl.real.style.opacity = String(ease((dx - from) / over));
+        sl.el.style.pointerEvents = dx > 0 ? "auto" : "none";
       }
     };
 
@@ -144,15 +131,12 @@ export default function WorksCarousel() {
       <div className="shead grid"><span className="meta">{worksCopy.label}</span><h2 ref={h2}>{worksCopy.title}</h2><p>{worksCopy.sub}</p></div>
       <div ref={stage} className="wc-stage">
         <div className="wc-glow" aria-hidden="true" />
-        {/* pillar and tile share one centred column (grid centring, no translate), so they always sit on the scan line */}
-        <div className="wc-center">
-          <div className="wc-pillar" aria-hidden="true">
-            <span className="wc-line" />
-            <svg className="wc-base" viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M48.5 0 C48.5 120 46 150 0 200 L100 200 C54 150 51.5 120 51.5 0 Z" /></svg>
-          </div>
-          <button ref={logo} className="wc-logobtn" type="button" aria-label={worksCopy.surgeLabel}>
-            <HalftonePortrait className="wc-ht" place={tilePlace} cell={tileCell} fade={tileFade} eyeBar={profile.pfp.eyeBar} decorative />
-          </button>
+        <div className="wc-beam" aria-hidden="true">
+          <span className="wc-line" />
+          <svg className="wc-base" viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M48.5 0 C48.5 120 46 150 0 200 L100 200 C54 150 51.5 120 51.5 0 Z" /></svg>
+        </div>
+        <div className="wc-avatar">
+          <button ref={logo} className="wc-logobtn" type="button" aria-label={worksCopy.surgeLabel}><PixelPortrait zoom={1.12} /></button>
         </div>
       </div>
       <p className="wc-hint meta">{worksCopy.hint}</p>

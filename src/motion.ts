@@ -14,8 +14,8 @@
  *  9 charRise         footer wordmark letters yPercent 100 to 0, 1.1 s expo.out, stagger .045, once
  * 10 rise             a group that would otherwise pop in (ruled rows, short copy, footer columns): y 18 px to 0 + opacity,
  *                     0.8 s expo.out, gaps shrink down the group (stagger amount <= .32 s, eased power2.out), once
- * 11 heroExit         scrubbed with the scroll as the hero leaves: copy drifts down 8 vh and fades, the portrait's dots
- *                     sink back into the grid from the top (shader uniform, written to a ref, no React state)
+ * 11 heroExit         scrubbed with the scroll as the hero leaves: copy drifts down 8 vh and fades, the portrait
+ *                     dissolves from the top (a CSS mask edge)
  * 12 powerOn          works stage, once: line draws down into the tile (cause), tile lands, base rises, then the cards
  *                     appear outward from the pillar (effect) and the hint fades in. 1.3 s end to end
  * Everything is transform / opacity (plus one shader uniform). Reduced motion: none of 10-12 run; content is simply there.
@@ -138,17 +138,23 @@ export function rise(items: Iterable<Element>, { trigger, start = "top 86%", y =
   return () => { tw.scrollTrigger?.kill(); tw.kill(); };
 }
 
-/** 11. Hero hand-off, scrubbed: copy drifts and fades, and `exit` (0..1) tells the portrait to dissolve into the grid. */
-export function heroExit(hero: HTMLElement, copy: HTMLElement[], exit: { current: number }) {
+/** The hero portrait builds up from the bottom once (a CSS mask edge moves, the picture itself never changes). */
+export function pixelRise(fig: HTMLElement) {
+  if (reduced()) { fig.style.setProperty("--in", "100"); return () => {}; }
+  const tw = gsap.fromTo(fig, { "--in": -14 }, { "--in": 100, duration: 1.5, ease: "power3.out" });
+  return () => { tw.kill(); };
+}
+
+/** 11. Hero hand-off, scrubbed: copy drifts and fades, the portrait dissolves from the top (gone at 70 % of the hero). */
+export function heroExit(hero: HTMLElement, copy: HTMLElement[], fig: HTMLElement) {
   if (reduced()) return () => {};
   const tw = gsap.to(copy, {
     y: () => innerHeight * 0.08, opacity: 0, ease: "none",
     scrollTrigger: { trigger: hero, start: "top top", end: "bottom 35%", scrub: true, invalidateOnRefresh: true },
   });
-  // the portrait finishes dissolving by the time 70 % of the hero has scrolled away
   const st = ScrollTrigger.create({ trigger: hero, start: "top top", end: "bottom top",
-    onUpdate: (self) => { exit.current = Math.min(1, self.progress / 0.7); } });
-  return () => { tw.scrollTrigger?.kill(); tw.kill(); st.kill(); exit.current = 0; gsap.set(copy, { clearProps: "transform,opacity" }); };
+    onUpdate: (self) => { fig.style.setProperty("--out", String(Math.min(1, self.progress / 0.7) * 114)); } });
+  return () => { tw.scrollTrigger?.kill(); tw.kill(); st.kill(); fig.style.removeProperty("--out"); gsap.set(copy, { clearProps: "transform,opacity" }); };
 }
 
 /** 12. Works stage switches on once: the line feeds the tile, then the conveyor's cards appear outward from it. */

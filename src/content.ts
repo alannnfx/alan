@@ -16,14 +16,6 @@ export const profile = {
   // hero h1 (small, under the giant name). Source: alann.site + his launch posts
   intro: "i help AI products get heard on X",
   marquee: "alan", // giant name, repeated in the hero marquee
-  pfp: {
-    density: "/media/pfp/pfp-density-1024.png",
-    clean: "/media/pfp/pfp-1600-clean.png",
-    cutout: "/media/pfp/pfp-1600-cutout.png",
-    tile: "/media/pfp/pfp-tile-256.webp", // works centre tile: real pfp, face crop, untinted
-    tile2x: "/media/pfp/pfp-tile-512.webp",
-    eyeBar: [0.3625, 0.4637, 0.1288, 0.0325] as [number, number, number, number],
-  },
   links: {
     x: "https://x.com/alannnfx",
     telegram: "https://t.me/Alan_Earn",

@@ -1,14 +1,8 @@
-/** About: the same dot portrait as the hero and the works tile (no photo), title and short lines.
- *  The dots grow in from the bottom the first time the portrait is 40 % in view. */
+/** About: the blue pixel portrait in a white framed square, title and short lines. The picture builds up from the bottom once. */
 import { useEffect, useRef, useState } from "react";
-import HalftonePortrait, { type Place } from "./HalftonePortrait";
-import { about, profile } from "../content";
+import PixelPortrait from "./PixelPortrait";
+import { about } from "../content";
 import { lineReveal, rise } from "../motion";
-
-// head and shoulders, filling the width, standing on the bottom edge
-const place: Place = (w, h) => { const size = Math.min(w * 1.08, h); return { x: (w - size) / 2, y: h - size * 0.97, size }; };
-const cell = (w: number) => (w < 420 ? 6 : 7);
-const fade: [number, number] = [0.02, 0.2];
 
 export default function About() {
   const img = useRef<HTMLDivElement>(null), h2 = useRef<HTMLHeadingElement>(null);
@@ -26,9 +20,7 @@ export default function About() {
   }, []);
   return (
     <section className="about sec grid" id="about">
-      <div ref={img} className="about__img">
-        <HalftonePortrait className="about__ht" place={place} cell={cell} fade={fade} eyeBar={profile.pfp.eyeBar} intro={seen} />
-      </div>
+      <div ref={img} className={`about__img${seen ? " is-in" : ""}`}><PixelPortrait alt="portrait of alan in blue pixels" /></div>
       <div ref={copy} className="about__copy">
         <div><span className="meta">{about.label}</span><h2 ref={h2}>{about.title}</h2></div>
         <div className="about__body">{about.body.map((b) => <p key={b}>{b}</p>)}</div>
