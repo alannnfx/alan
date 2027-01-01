@@ -38,6 +38,23 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: "robotics",
+    cards: [
+      {
+        label: "free roadmap",
+        title: "FREE robotics engineering roadmap for 2027",
+        text: "20 open source repos in eight steps, from your first algorithm to a robot arm you print yourself. see what each one leads to and tick it off as you go",
+        built: "every step comes with a prompt you can paste into claude code",
+        image: "/media/projects/robotics.webp",
+        seed: 11.4,
+        buttons: [
+          { text: "open the roadmap", url: "/robotics/" }, // the page lives in public/robotics/index.html
+          { text: "jump to the map", url: "/robotics/#map" },
+        ],
+      },
+    ],
+  },
+  {
     id: "gpu-engineering",
     cards: [
       {

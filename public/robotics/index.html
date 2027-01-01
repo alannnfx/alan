@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FREE robotics engineering roadmap for 2027 · alan</title>
+<meta name="description" content="20 open source repos in eight steps, from your first algorithm to a robot arm you print yourself">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://alann.site/robotics/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alann.site/robotics/">
+<meta property="og:title" content="FREE robotics engineering roadmap for 2027">
+<meta property="og:description" content="20 open source repos in eight steps, from your first algorithm to a robot arm you print yourself">
+<meta property="og:image" content="https://alann.site/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@alannnfx">
+<script>
+/* same theme memory as the rest of the site */
+(function () { var t; try { t = localStorage.getItem("alan-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  document.documentElement.dataset.theme = t;
+  if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#111113"); })();
+</script>
+<style>
+/* fonts and tokens: copied from src/styles/tokens.css, keep in sync */
+@font-face{font-family:"Newsreader Display";src:url("/media/fonts/newsreader-display-latin-390.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url("/media/fonts/inter-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url("/media/fonts/inter-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url("/media/fonts/inter-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#FAF8F4;--bg-2:#F1EEE8;--line:#E6E2DA;--line-2:#D6D1C7;--fg:#19191C;--fg-2:#46464C;--mute:#6D6B67;--signal:#6B7FE0;--navy:#1B2157;--dot:#DCD8D0;--card:#FFFFFF;--card-shadow:rgb(30 28 24/.12);--signal-soft:#4B5FC8;--signal-rgb:107 127 224;--glass-tint:rgb(253 252 250/.82);--btn-top:#3A3A3F;--btn-bot:#232327;--btn-edge:#17171A;--btn-fg:#FFFFFF;--on-navy:#FFFFFF;--on-navy-2:#C9D1F7;color-scheme:light;
+--serif:"Newsreader Display",ui-serif,Georgia,serif;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--margin:clamp(16px,2.2vw,32px);--ease:cubic-bezier(.19,1,.22,1);--ease-ui:cubic-bezier(.23,1,.32,1)}
+[data-theme="dark"]{--bg:#111113;--bg-2:#19191C;--line:#2A2A2F;--line-2:#3A3A40;--fg:#ECEAE4;--fg-2:#B6B4AD;--mute:#8C8A84;--signal:#8494EE;--navy:#B3BDF6;--dot:#2A2A30;--card:#18181B;--card-shadow:rgb(0 0 0/.6);--signal-soft:#A9B4F5;--signal-rgb:132 148 238;--glass-tint:rgb(34 34 38/.82);--btn-top:#F1EFEA;--btn-bot:#DCD9D2;--btn-edge:#C9C5BC;--btn-fg:#19191C;--on-navy:#111113;--on-navy-2:#2A3584;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:0}
+body{margin:0;font:400 1rem/1.6 var(--sans);letter-spacing:-.005em;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;letter-spacing:inherit}
+::selection{background:rgb(var(--signal-rgb)/.28)}:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:6px}
+.meta{font:500 .8125rem/1.35 var(--sans);color:var(--mute)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:9px;font:500 .9375rem/1 var(--sans);white-space:nowrap;cursor:pointer;color:var(--fg);background:var(--card);box-shadow:0 0 0 1px var(--line),0 1px 2px rgb(0 0 0/.04);transition:box-shadow .2s var(--ease-ui),transform .16s var(--ease-ui)}
+.pill--solid{color:var(--btn-fg);background:linear-gradient(var(--btn-top),var(--btn-bot));box-shadow:inset 0 1px 0 rgb(255 255 255/.14),0 0 0 1px var(--btn-edge),0 1px 2px rgb(0 0 0/.16),0 4px 10px -4px rgb(0 0 0/.28)}
+.pill:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.pill:hover{box-shadow:0 0 0 1px var(--line-2),0 2px 8px -2px rgb(0 0 0/.1)}.pill--solid:hover{filter:brightness(1.12);box-shadow:inset 0 1px 0 rgb(255 255 255/.16),0 0 0 1px var(--btn-edge),0 8px 18px -6px rgb(0 0 0/.3)}}
+/* nav pill */
+.nav{position:fixed;z-index:50;top:16px;left:0;right:0;margin-inline:auto;width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;font-size:.9375rem;font-weight:500;background:var(--glass-tint);-webkit-backdrop-filter:blur(14px) saturate(165%);backdrop-filter:blur(14px) saturate(165%);box-shadow:0 0 0 1px var(--line-2),inset 0 1px 0 rgb(255 255 255/.35),0 12px 30px -18px var(--card-shadow)}
+[data-theme="dark"] .nav{box-shadow:0 0 0 1px #4a4a52,inset 0 12px 14px -10px rgb(255 255 255/.16)}
+.nav a{padding:8px 14px;border-radius:999px;color:var(--fg-2);white-space:nowrap;transition:color .35s}.nav a:hover{color:var(--fg)}.nav .brand{font-weight:600;letter-spacing:-.045em;font-size:1.1rem;color:var(--fg)}
+.nav .pill{height:34px;padding:0 14px;border-radius:999px;color:var(--btn-fg)}.nav .pill:hover{color:var(--btn-fg)}
+.tt{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:999px;background:none;cursor:pointer}.tt svg{transition:transform .6s var(--ease)}[data-theme="dark"] .tt svg{transform:rotate(180deg)}
+/* hero: words on paper, a robot arm made of dots */
+.hero{position:relative;height:min(78svh,760px);min-height:560px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero__copy{position:relative;z-index:1;padding:clamp(108px,17vh,168px) calc(var(--margin) + 20px) 0;max-width:1440px;pointer-events:none}.hero__copy>*{pointer-events:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(2.75rem,5.3vw,5.25rem);line-height:1;max-width:10.2em;text-wrap:balance}
+.hero p{margin:22px 0 28px;max-width:36ch;color:var(--mute);font-size:1.0625rem}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+/* map */
+.sec{padding:clamp(56px,7vw,96px) var(--margin) 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(2.5rem,4.3vw,4.25rem);line-height:1.04;margin-top:10px}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:flex;padding:3px;border-radius:10px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}.seg button{height:34px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--mute);font-size:.9375rem;font-weight:500;cursor:pointer}.seg [aria-pressed=true]{background:var(--card);color:var(--fg);box-shadow:0 0 0 1px var(--line),0 1px 2px rgb(0 0 0/.06)}
+.pill[aria-pressed=true]{background:var(--navy);color:var(--on-navy);box-shadow:none}
+.prog{display:flex;align-items:center;gap:10px;font-size:.9375rem;color:var(--fg-2);font-weight:500;font-variant-numeric:tabular-nums}.prog i{display:block;width:96px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.prog i::after{content:"";display:block;height:100%;width:100%;background:var(--signal);border-radius:9px;transform:scaleX(var(--p,0));transform-origin:left;transition:transform .6s var(--ease)}
+.map{position:relative;border-radius:18px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line);padding:16px}
+.world{position:relative}
+.edges{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}.edges path{fill:none;stroke:var(--signal);stroke-linecap:round}
+.link{stroke-width:1.5;opacity:.34;transition:opacity .25s}.link.on{stroke:var(--navy);stroke-width:2.5;opacity:1;stroke-dasharray:var(--n) var(--n);animation:draw .5s var(--ease-ui) both}@keyframes draw{from{stroke-dashoffset:var(--n)}to{stroke-dashoffset:0}}
+.spoke{stroke-width:2;stroke-dasharray:1 8;opacity:0;transition:opacity .4s}.radial .spoke{opacity:.9}
+.picked .edges{z-index:3}.picked .hit,.picked .sel,.picked .core,.picked .stage{z-index:4}
+.stage{position:absolute;left:0;top:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:400 1.55rem/1.1 var(--serif);letter-spacing:-.03em;color:var(--fg);transition:opacity .25s}.stage small{font:400 .875rem/1.4 var(--sans);letter-spacing:-.005em;color:var(--mute);display:none}.stage:hover{color:var(--signal-soft)}
+.stacked .stage small{display:block;margin-top:2px}
+.radial .stage{display:grid;place-items:center;text-align:center;border-radius:50%;background:var(--signal);color:#fff;font-size:1.15rem}[data-theme="dark"] .radial .stage{color:#111113}
+.core{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--on-navy);font:400 2rem/1 var(--serif);letter-spacing:-.03em;opacity:0;transform:scale(.4);transition:opacity .4s,transform .7s var(--ease);pointer-events:none}.radial .core{opacity:1;transform:none}
+.card{position:absolute;left:0;top:0;padding:9px 10px;border:0;border-radius:12px;text-align:left;background:var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;overflow:hidden;display:flex;flex-direction:column;transition:opacity .25s,box-shadow .2s var(--ease-ui),background .2s,color .2s}
+.card .t{display:flex;align-items:center;gap:6px;height:26px;flex:none;color:var(--mute);font:500 .75rem/1 var(--sans);font-variant-numeric:tabular-nums}.card .t span:first-child{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--bg-2);color:var(--navy);margin-right:auto}.card .t svg{width:15px;height:15px}
+.card b{margin-top:7px;font:600 .875rem/1.2 var(--sans);letter-spacing:-.015em;overflow-wrap:anywhere}.card em{margin-top:3px;font-style:normal;font-size:.78rem;line-height:1.32;color:var(--mute)}
+.gpu{padding:4px 6px;border-radius:5px;background:rgb(var(--signal-rgb)/.16);color:var(--signal-soft);font-weight:600}
+.card.done .n{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--signal);color:#fff;font-size:0}.card.done .n::after{content:"";width:8px;height:4px;border:solid currentColor;border-width:0 0 1.8px 1.8px;transform:translateY(-1px) rotate(-45deg)}
+.card:hover,.hit{box-shadow:0 0 0 1.5px var(--signal),0 14px 28px -18px var(--card-shadow)}
+.card.sel{background:var(--navy);color:var(--on-navy);box-shadow:0 0 0 1.5px var(--navy),0 20px 36px -18px var(--card-shadow)}.card.sel em,.card.sel .t{color:var(--on-navy-2)}.card.sel .gpu{background:#ffffff26;color:inherit}
+.radial .card{align-items:center;text-align:center;padding:7px 5px}.radial .card em,.radial .card .n{display:none}.radial .card .t span:first-child{margin:0}.radial .card .t{height:24px}.radial .card b{margin-top:4px;font-size:.78rem}
+.dim{opacity:.2!important}.link.dim{opacity:.06!important}.radial .spoke.dim{opacity:.1!important}.spoke.dim{opacity:0!important}
+/* details */
+.dock{position:relative;z-index:20;margin:0 0 12px;min-height:158px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line-2),0 24px 50px -26px var(--card-shadow),0 2px 6px rgb(0 0 0/.05);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(16px,2.4vw,36px);padding:clamp(14px,1.7vw,22px)}
+.dock h3{font-size:clamp(1.6rem,2.3vw,2.2rem);line-height:1.04;overflow-wrap:anywhere}.dock a{display:inline-block;margin-top:5px;font-size:.875rem;line-height:1.35;color:var(--signal-soft);overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:rgb(var(--signal-rgb)/.4);text-underline-offset:3px}.dock .m{margin:7px 0 0;font-size:.875rem;line-height:1.45;color:var(--mute)}
+.do p{margin:0 0 9px;font-weight:500;line-height:1.4}.ask{border-radius:11px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line);padding:11px 13px;display:flex;gap:14px;align-items:end;min-height:84px}.ask div{flex:1;align-self:start;font-size:.9375rem;line-height:1.5;color:var(--fg-2)}.ask div i{display:inline-block;width:.5em;height:1.05em;margin-left:.1em;background:var(--signal);vertical-align:-.16em;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.hide{display:none;place-items:center;position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;border-radius:10px;background:var(--bg-2);font-size:20px;line-height:1;cursor:pointer}
+.acts{display:flex;gap:8px;flex:none}.acts .pill{height:36px;padding:0 13px;font-size:.875rem}
+.band{position:relative;height:clamp(180px,20vw,300px);margin-top:clamp(56px,7vw,96px);overflow:hidden}.band canvas{position:absolute;inset:0;width:100%;height:100%}
+.foot{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding:28px var(--margin) 36px;border-top:1px solid var(--line);color:var(--mute);font-size:.9375rem}.foot a{color:var(--fg);font-weight:500}.foot a:hover{color:var(--signal-soft)}.foot nav{display:flex;gap:22px;flex-wrap:wrap}.foot p{margin:0;max-width:52ch}
+.url{display:none}
+/* pointer for the demo */
+.cur{position:fixed;left:0;top:0;width:52px;height:52px;z-index:90;pointer-events:none;display:none;filter:drop-shadow(0 4px 6px rgb(20 20 40/.35))}.touring .cur{display:block}.cur svg{width:100%;height:100%;transition:transform .09s;transform-origin:36% 10%}.cur.down svg{transform:scale(.8)}
+.ring{position:fixed;left:0;top:0;width:78px;height:78px;margin:-39px;border-radius:50%;border:4px solid var(--signal);z-index:89;pointer-events:none;opacity:0}.ring.go{animation:ring .5s ease-out both}@keyframes ring{from{opacity:1;scale:.25}to{opacity:0;scale:1.2}}
+/* 4:5 recording frame: press R, then T */
+body.rec{overflow:hidden;background:#000}body.rec main{position:fixed;inset:0;margin:auto;width:min(100vw,80vh);height:min(125vw,100vh);background:var(--bg);overflow:hidden;container-type:size;--u:1cqw}
+body.rec .nav,body.rec .band,body.rec .foot,body.rec .meta,body.rec .hero p+.btns,body.rec .prog,body.rec #laptop{display:none}
+body.rec .hero{position:absolute;inset:0 0 auto;height:33.5cqh;min-height:0;border:0}body.rec .hero__copy{padding:3.6cqh 3.2cqw 0}body.rec h1{font-size:7.5cqw}body.rec .hero p{margin:1.5cqh 0 0;font-size:2.15cqw;line-height:1.4;max-width:43ch;color:var(--fg-2)}
+body.rec .url{display:block;position:absolute;left:3.2cqw;top:30.6cqh;z-index:3;font:600 2.15cqw/1 var(--sans);color:var(--signal-soft)}body.rec .stage{font-size:2.3cqw}body.rec .card{padding:.8cqw}body.rec .card b{font-size:1.17cqw;letter-spacing:-.03em}body.rec .card em{font-size:1.1cqw;line-height:1.28}body.rec .radial .stage{font-size:1.75cqw}
+body.rec .sec{position:absolute;inset:29.6cqh 1.4cqw auto;padding:0}body.rec .head{position:relative;z-index:3;justify-content:flex-end;margin:0 1.4cqw 1.2cqh 0}body.rec .head>div:first-child{display:none}body.rec .tools .pill,body.rec .seg button{font-size:1.75cqw;height:3.3cqh}
+body.rec .map{padding:1.1cqw}body.rec .dock{min-height:0;position:fixed;left:calc(50vw - min(50vw,40vh) + .014*min(100vw,80vh));width:calc(.972*min(100vw,80vh));bottom:calc(50vh - min(62.5vw,50vh) + 1cqh);margin:0;height:16cqh;padding:1.7cqw;gap:2.4cqw}body.rec .dock h3{font-size:3.7cqw}body.rec .dock a{font-size:1.5cqw}body.rec .dock .m{font-size:1.65cqw}body.rec .do p{font-size:2.05cqw}body.rec .ask div{font-size:1.75cqw;line-height:1.42}body.rec .ask{min-height:0;height:10.3cqh;padding:1cqw 1.2cqw}body.rec .acts .pill{font-size:1.7cqw;height:3.3cqh}
+@media (max-width:923px){body:not(.rec) .dock{position:fixed;left:10px;right:10px;bottom:10px;margin:0;min-height:0;grid-template-columns:1fr;gap:8px;padding:14px;transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}body:not(.rec).open .dock{transform:none;visibility:visible;transition:transform .5s var(--ease)}body:not(.rec) .dock .m{margin-top:3px}body:not(.rec) .ask{min-height:0}.hide{display:grid!important}body:not(.rec) .seg{display:none}}
+@media (max-width:767px){:root{--margin:20px}.nav .wide{display:none}.nav a{padding:8px 11px}body:not(.rec) .hero{height:700px}body:not(.rec) .hero__copy{padding:96px var(--margin) 0}body:not(.rec) .ask{flex-direction:column;align-items:stretch}.acts .pill{flex:1}.map{padding:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="main">
+  <a class="brand" href="/">alan</a><a href="#map">the map</a><a class="wide" href="/#projects">projects</a><a class="wide" href="/#about">about</a>
+  <button class="tt" id="theme" type="button" aria-label="switch theme"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor"/></svg></button>
+  <a class="pill pill--solid" href="https://t.me/Alan_Earn" target="_blank" rel="noopener noreferrer">let's talk</a>
+</nav>
+<main>
+  <header class="hero"><canvas id="arm" aria-hidden="true"></canvas>
+    <div class="hero__copy"><h1>FREE robotics engineering roadmap for 2027</h1><p>20 open source repos in eight steps, from your first algorithm to a robot arm you print yourself</p>
+      <div class="btns"><a class="pill pill--solid" href="#map" id="start">start with step 1</a><button class="pill" type="button" data-all>copy the full list</button></div></div>
+    <span class="url">alann.site/#robotics</span>
+  </header>
+  <section class="sec" id="map">
+    <div class="head"><div><span class="meta">the map</span><h2>learn it in this order</h2></div>
+      <div class="tools"><div class="prog" id="prog"><i></i><span></span></div><button class="pill" type="button" id="laptop" aria-pressed="false">runs on a laptop</button><div class="seg"><button type="button" id="asmap" aria-pressed="true">steps</button><button type="button" id="asgraph" aria-pressed="false">graph</button></div><button class="pill pill--solid" type="button" id="all" data-all>copy the full list</button></div></div>
+    <aside class="dock" id="dock" aria-label="details" aria-live="polite"></aside>
+    <div class="map" id="box"><div class="world" id="world"><svg class="edges" id="edges" aria-hidden="true"><defs><marker id="tip" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9Z" style="fill:var(--navy);stroke:none"/></marker></defs></svg><div class="core" aria-hidden="true">you</div></div></div>
+  </section>
+  <div class="band"><canvas id="band" aria-hidden="true"></canvas></div>
+  <footer class="foot"><p>every repo was opened and checked on 1 jan 2027. always test in simulation before you run a real robot or fly a drone</p><nav aria-label="links"><a href="/">alann.site</a><a href="https://x.com/alannnfx" target="_blank" rel="noopener noreferrer">@alannnfx on X</a></nav></footer>
+</main>
+<div class="ring" id="ring"></div>
+<div class="cur" id="cur" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff" stroke="#19191C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"/> <path d="M18 11v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/> <path d="M14 10V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1"/> <path d="M10 9.5V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v10"/> <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></div>
+<script>
+/* ---------- the roadmap: edit this block to change the page ---------- */
+const STAGES = [
+  ["learn", "the maths as code you can run and watch"],
+  ["design", "parts, drawings and circuit boards from plain words"],
+  ["simulate", "crash it here first, it costs nothing"],
+  ["move", "the software that turns a goal into motion"],
+  ["see", "build a map, find yourself in it, watch every sensor"],
+  ["fly", "a real autopilot, tested in simulation before takeoff"],
+  ["teach", "show the robot a task and train it to repeat it"],
+  ["build", "a robot arm you print and put together yourself"],
+];
+/* s stage, n name, r github path, i icon, j what it does, g gpu note, hot needs a strong gpu, l license, p prompt, to what it leads to */
+const REPOS = [
+  { s:0, n:"PythonRobotics", r:"AtsushiSakai/PythonRobotics", i:"book-open", j:"robotics algorithms in short python, with a textbook", g:"runs on any laptop", l:"MIT", p:"open the A* and kalman filter examples, explain each one, then quiz me by breaking a line", to:["MuJoCo"] },
+  { s:0, n:"robotics-agent-skills", r:"arpitg1304/robotics-agent-skills", i:"graduation-cap", j:"28 skills that teach claude to write proper robot code", g:"no gpu needed", l:"Apache 2.0", p:"install the ros2 and robotics-testing skills, then review my package with them", to:["ROS 2"] },
+  { s:1, n:"text-to-cad", r:"earthtojake/text-to-cad", i:"drafting-compass", j:"describe a part, get CAD you can 3D print", g:"runs on a laptop", l:"MIT", p:"design a camera bracket with two M3 holes, check it can be printed and export STEP and STL", to:["MuJoCo","SO-ARM100"] },
+  { s:1, n:"build123d", r:"build123d/build123d", i:"cylinder", j:"the python CAD library behind precise, editable parts", g:"runs on any laptop", l:"Apache 2.0", p:"write a build123d script for a gearbox housing and make the wall thickness one variable", to:["text-to-cad"] },
+  { s:1, n:"KiCAD MCP", r:"mixelpixx/KiCAD-MCP-Server", i:"circuit-board", j:"lets claude work on circuit boards inside KiCad", g:"no gpu, now targets KiCad 11, so pin a release for 8 to 10", l:"MIT", p:"connect to KiCad, lay out a small 5V power board, run the design checks and stop before ordering", to:["PX4"] },
+  { s:2, n:"MuJoCo", r:"google-deepmind/mujoco", i:"atom", j:"fast physics for arms, legs and anything that touches", g:"runs well on a cpu", l:"Apache 2.0", p:"load a two joint arm in MuJoCo and tune a controller until it holds a target angle", to:["LeRobot"] },
+  { s:2, n:"MuJoCo Menagerie", r:"google-deepmind/mujoco_menagerie", i:"bot", j:"ready made models of real robots to load and test", g:"no gpu, each robot has its own license", l:"per model", p:"list the robot arms in Menagerie, load one and make it reach a red cube", to:["MuJoCo"] },
+  { s:2, n:"Gazebo", r:"gazebosim/gz-sim", i:"globe", j:"full worlds with sensors, robots and drones", g:"a graphics card helps with camera and lidar scenes", l:"Apache 2.0", p:"create a Gazebo warehouse world with a wheeled robot and a lidar", to:["ROS 2","PX4"] },
+  { s:2, n:"Isaac Lab", r:"isaac-sim/IsaacLab", i:"cpu", hot:1, j:"trains robots in thousands of parallel simulations", g:"plan for a strong NVIDIA RTX card", l:"see repo", p:"check my gpu against the Isaac Lab requirements before installing anything", to:["LeRobot"] },
+  { s:3, n:"ROS 2", r:"ros2/ros2", i:"network", j:"connects your sensors, motors and code", g:"runs on a laptop", l:"per package", p:"create a ROS 2 package with one publisher and one subscriber, then explain topics using it", to:["Nav2","MoveIt 2","RTAB-Map"] },
+  { s:3, n:"ROS MCP Server", r:"robotmcp/ros-mcp-server", i:"cable", j:"lets claude read and command a robot running ROS", g:"no gpu, try it in simulation first", l:"Apache 2.0", p:"connect to my simulated robot, list its topics, and ask me before you send any movement", to:["ROS 2"] },
+  { s:3, n:"MoveIt 2", r:"moveit/moveit2", i:"hand-grab", j:"plans arm moves that avoid hitting things", g:"runs on the cpu", l:"BSD 3", p:"plan a pick and place around a box in MoveIt 2 and show me the path first", to:["SO-ARM100"] },
+  { s:3, n:"Nav2", r:"ros-navigation/navigation2", i:"route", j:"drives a robot from A to B around obstacles", g:"runs on the cpu", l:"per package", p:"set up Nav2 for my simulated robot and send it to three waypoints", to:[] },
+  { s:4, n:"RTAB-Map", r:"introlab/rtabmap", i:"radar", j:"builds a 3D map while the robot works out where it is", g:"runs on the cpu, needs a depth camera, stereo camera or lidar", l:"BSD", p:"run RTAB-Map on a sample recording and export the point cloud", to:["Nav2"] },
+  { s:4, n:"Rerun", r:"rerun-io/rerun", i:"activity", j:"cameras, point clouds and robot data on one timeline", g:"runs on a laptop", l:"MIT or Apache 2.0", p:"log my camera, lidar and joint angles to Rerun so i can scrub through the run", to:["LeRobot"] },
+  { s:5, n:"PX4", r:"PX4/PX4-Autopilot", i:"drone", j:"the autopilot that keeps a drone stable in the air", g:"simulation runs on a laptop", l:"BSD 3", p:"start PX4 in simulation and fly a square at 5 metres, simulation only", to:["QGroundControl","MAVSDK"] },
+  { s:5, n:"QGroundControl", r:"mavlink/qgroundcontrol", i:"map-pinned", j:"plans missions and sets up your drone from a map", g:"runs on a laptop or tablet", l:"Apache 2.0 and GPL 3", p:"walk me through calibration and a return home setting before my first flight", to:[] },
+  { s:5, n:"MAVSDK", r:"mavlink/MAVSDK", i:"terminal", j:"flies the drone from your own code", g:"no gpu needed", l:"BSD 3", p:"write a MAVSDK script that takes off, holds for 10 seconds and lands, and run it in the PX4 simulator", to:[] },
+  { s:6, n:"LeRobot", r:"huggingface/lerobot", i:"brain", j:"records your demos and trains the robot to copy them", g:"small models train in 2 to 6 GB, the largest want 24 to 40 GB", l:"Apache 2.0", p:"record 50 demos of picking up a cube and train an ACT policy that fits my gpu", to:["SO-ARM100"] },
+  { s:7, n:"SO-ARM100", r:"TheRobotStudio/SO-ARM100", i:"wrench", j:"print and build your own arm, made for LeRobot", g:"no gpu, you need a 3D printer or the printed parts", l:"Apache 2.0", p:"read the SO-101 parts list and make me a shopping list for one leader and one follower arm", to:[] },
+];
+const ICONS = {
+  "activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>",
+  "atom": "<circle cx=\"12\" cy=\"12\" r=\"1\"/> <path d=\"M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5\"/> <path d=\"M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5\"/>",
+  "book-open": "<path d=\"M12 5v16\"/> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>",
+  "bot": "<path d=\"M12 8V4H8\"/> <rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"/> <path d=\"M2 14h2\"/> <path d=\"M20 14h2\"/> <path d=\"M15 13v2\"/> <path d=\"M9 13v2\"/>",
+  "brain": "<path d=\"M12 18V5\"/> <path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/> <path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\"/> <path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\"/> <path d=\"M18 18a4 4 0 0 0 2-7.465\"/> <path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\"/> <path d=\"M6 18a4 4 0 0 1-2-7.465\"/> <path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\"/>",
+  "cable": "<path d=\"M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z\"/> <path d=\"M17 21v-2\"/> <path d=\"M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10\"/> <path d=\"M21 21v-2\"/> <path d=\"M3 5V3\"/> <path d=\"M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z\"/> <path d=\"M7 5V3\"/>",
+  "circuit-board": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/> <path d=\"M11 9h4a2 2 0 0 0 2-2V3\"/> <circle cx=\"9\" cy=\"9\" r=\"2\"/> <path d=\"M7 21v-4a2 2 0 0 1 2-2h4\"/> <circle cx=\"15\" cy=\"15\" r=\"2\"/>",
+  "cpu": "<path d=\"M12 20v2\"/> <path d=\"M12 2v2\"/> <path d=\"M17 20v2\"/> <path d=\"M17 2v2\"/> <path d=\"M2 12h2\"/> <path d=\"M2 17h2\"/> <path d=\"M2 7h2\"/> <path d=\"M20 12h2\"/> <path d=\"M20 17h2\"/> <path d=\"M20 7h2\"/> <path d=\"M7 20v2\"/> <path d=\"M7 2v2\"/> <rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/> <rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\"/>",
+  "cylinder": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/> <path d=\"M3 5v14a9 3 0 0 0 18 0V5\"/>",
+  "drafting-compass": "<path d=\"m12.99 6.74 1.93 3.44\"/> <path d=\"M19.136 12a10 10 0 0 1-14.271 0\"/> <path d=\"m21 21-2.16-3.84\"/> <path d=\"m3 21 8.02-14.26\"/> <circle cx=\"12\" cy=\"5\" r=\"2\"/>",
+  "drone": "<path d=\"M10 10 7 7\"/> <path d=\"m10 14-3 3\"/> <path d=\"m14 10 3-3\"/> <path d=\"m14 14 3 3\"/> <path d=\"M14.205 4.139a4 4 0 1 1 5.439 5.863\"/> <path d=\"M19.637 14a4 4 0 1 1-5.432 5.868\"/> <path d=\"M4.367 10a4 4 0 1 1 5.438-5.862\"/> <path d=\"M9.795 19.862a4 4 0 1 1-5.429-5.873\"/> <rect x=\"10\" y=\"8\" width=\"4\" height=\"8\" rx=\"1\"/>",
+  "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/> <path d=\"M2 12h20\"/>",
+  "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>",
+  "hand-grab": "<path d=\"M18 11.5V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1.4\"/> <path d=\"M14 10V8a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2\"/> <path d=\"M10 9.9V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v5\"/> <path d=\"M6 14a2 2 0 0 0-2-2 2 2 0 0 0-2 2\"/> <path d=\"M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0\"/>",
+  "map-pinned": "<path d=\"M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0\"/> <path d=\"M4.474 15h-.197a1 1 0 0 0-.969.753l-1.097 4.35a1.5 1.5 0 0 0 1.444 1.898L20.344 22a1.5 1.5 0 0 0 1.446-1.897l-1.098-4.35a1 1 0 0 0-.969-.753h-.197\"/> <circle cx=\"12\" cy=\"8\" r=\"2\"/>",
+  "network": "<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/> <rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/> <rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/> <path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/> <path d=\"M12 12V8\"/>",
+  "radar": "<path d=\"M19.07 4.93A10 10 0 0 0 6.99 3.34\"/> <path d=\"M4 6h.01\"/> <path d=\"M2.29 9.62a10 10 0 1 0 19.02-1.27\"/> <path d=\"M16.24 7.76a6 6 0 1 0-8.01 8.91\"/> <path d=\"M12 18h.01\"/> <path d=\"M17.99 11.66a6 6 0 0 1-2.22 5.01\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/> <path d=\"m13.41 10.59 5.66-5.66\"/>",
+  "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\"/> <circle cx=\"18\" cy=\"19\" r=\"3\"/> <circle cx=\"6\" cy=\"5\" r=\"3\"/>",
+  "terminal": "<path d=\"M12 19h8\"/> <path d=\"m4 17 6-6-6-6\"/>",
+  "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"/>"
+};
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), root = document.documentElement, world = $("world"), box = $("box"), svg = $("edges"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const dark = () => root.dataset.theme === "dark";
+/* theme: shared with alann.site, opens as a circle from the button */
+$("theme").onclick = e => { const t = dark() ? "light" : "dark", b = e.currentTarget.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2; try { localStorage.setItem("alan-theme", t); } catch {}
+  const set = () => { root.dataset.theme = t; document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#111113" : "#FAF8F4"; still(); };
+  if (!document.startViewTransition || calm) return set(); const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)); document.startViewTransition(set).ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 620, easing: "cubic-bezier(.19,1,.22,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {}); };
+
+/* ---------- build ---------- */
+let done = new Set(); try { done = new Set(JSON.parse(localStorage.getItem("alan-robotics-done") || "[]")); } catch {}
+const S = STAGES.map(([name, say], i) => { const el = document.createElement("button"); el.type = "button"; el.className = "stage"; el.innerHTML = `${esc(name)}<small>${esc(say)}</small>`; world.append(el); return { name, say, i, el, list: [] }; });
+const R = REPOS.map((r, i) => { const el = document.createElement("button"); el.type = "button"; el.className = "card"; el.innerHTML = `<span class="t"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[r.i]}</svg></span>${r.hot ? '<span class="gpu">gpu</span>' : ""}<span class="n">${i + 1}</span></span><b>${esc(r.n)}</b><em>${esc(r.j)}</em>`; world.append(el); const o = { ...r, k: i, el, stage: S[r.s] }; S[r.s].list.push(o); return o; });
+const by = Object.fromEntries(R.map(r => [r.n, r])), path = c => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("class", c); svg.append(p); return p; };
+const L = R.flatMap(r => r.to.map(k => ({ a: r, b: by[k], p: path("link") }))), K = S.map(s => ({ s, p: path("spoke") }));
+
+/* ---------- layout: steps, graph, or stacked on small screens ---------- */
+let W = 0, stacked = false, radial = false, mix = 0, sel = null;
+function layout() {
+  W = world.clientWidth; const rec = document.body.classList.contains("rec"); stacked = W < 860 && !rec; if (stacked && radial) setGraph(false); world.classList.toggle("stacked", stacked);
+  const z = rec ? W / 1048 : 1, g = (stacked ? 10 : 8) * z, most = Math.max(...S.map(s => s.list.length)); let H = 0;
+  world.style.setProperty("font-size", "1rem"); root.style.setProperty("--z", z);
+  if (stacked) { const cols = W < 330 ? 1 : W < 620 ? 2 : 3, cw = (W - g * (cols - 1)) / cols, ch = cols > 1 ? 142 : 116; let y = 4; S.forEach(s => { s.a = { x: 2, y, w: W - 4, h: 50 }; y += 60; s.list.forEach((r, k) => { r.a = { x: (k % cols) * (cw + g), y: y + (k / cols | 0) * (ch + g), w: cw, h: ch }; }); y += Math.ceil(s.list.length / cols) * (ch + g) + 20; }); H = y - 20; }
+  else { const cw = (W - g * 7) / 8, ch = (rec ? 141 : cw < 132 ? 146 : 126) * z, top = 42 * z; S.forEach((s, i) => { s.a = { x: i * (cw + g) + 3, y: 2, w: cw - 4, h: 34 * z }; s.list.forEach((r, k) => { r.a = { x: i * (cw + g), y: top + k * (ch + g), w: cw, h: ch }; }); }); H = top + most * (ch + g) - g; }
+  const mw = Math.min(128 * z, W / 8.2), mh = 72 * z, cx = W / 2, cy = H / 2; let n = 0; S.forEach(s => { let ax = 0, ay = 0; s.list.forEach(r => { const a = -Math.PI / 2 + (n++ + .5) / R.length * 6.2832, q = n % 2 ? 1 : .86; r.b = { x: cx + Math.cos(a) * (W / 2 - mw / 2 - 4) * q - mw / 2, y: cy + Math.sin(a) * (H / 2 - mh / 2 - 2) * q - mh / 2, w: mw, h: mh }; ax += Math.cos(a); ay += Math.sin(a); }); s.ang = Math.atan2(ay, ax); });
+  S.forEach((s, i) => { if (i && s.ang < S[i - 1].ang - .5) s.ang += 6.2832; }); for (let q = 0; q < 90; q++) S.forEach((s, i) => { const t = S[(i + 1) % 8], d = .6 - (t.ang + (i === 7 ? 6.2832 : 0) - s.ang); if (d > 0) { s.ang -= d / 2; t.ang += d / 2; } });
+  const d = 78 * z; S.forEach(s => { s.b = { x: cx + Math.cos(s.ang) * Math.min(W * .235, 300 * z) - d / 2, y: cy + Math.sin(s.ang) * H * .262 - d / 2, w: d, h: d }; });
+  world.style.height = H + "px"; place();
+}
+const lerp = (a, b, m) => ({ x: a.x + (b.x - a.x) * m, y: a.y + (b.y - a.y) * m, w: a.w + (b.w - a.w) * m, h: a.h + (b.h - a.h) * m }), mid = o => [o.c.x + o.c.w / 2, o.c.y + o.c.h / 2];
+const rim = (o, u, v, pad) => { const [x, y] = mid(o), dx = u - x, dy = v - y, k = Math.min((o.c.w / 2 + pad) / (Math.abs(dx) || 1e-6), (o.c.h / 2 + pad) / (Math.abs(dy) || 1e-6)); return [x + dx * k, y + dy * k]; };
+function place() {
+  const m = mix * mix * (3 - 2 * mix), cx = W / 2, cy = world.clientHeight / 2; [...S, ...R].forEach(o => { const c = o.c = lerp(o.a, o.b, m); o.el.style.transform = `translate(${c.x}px,${c.y}px)`; o.el.style.width = c.w + "px"; o.el.style.height = c.h + "px"; });
+  L.forEach(({ a, b, p }) => { if (stacked) { p.removeAttribute("d"); return; } const A = mid(a), B = mid(b), x = (A[0] + B[0]) / 2, y = (A[1] + B[1]) / 2, far = Math.abs(A[1] - B[1]) < 5 && Math.abs(A[0] - B[0]) > a.c.w * 1.6, u = m > .5 ? x + (cx - x) * .5 : x, v = m > .5 ? y + (cy - y) * .5 : far ? y - a.c.h * .68 : y, [x0, y0] = rim(a, u, v, 0), [x1, y1] = rim(b, u, v, 5); p.setAttribute("d", `M${x0} ${y0}Q${u} ${v} ${x1} ${y1}`); p.style.setProperty("--n", Math.ceil(Math.hypot(x0 - u, y0 - v) + Math.hypot(x1 - u, y1 - v)) + 2); });
+  K.forEach(({ s, p }) => { const [x, y] = mid(s); p.setAttribute("d", `M${cx} ${cy}L${x} ${y}`); });
+}
+function setGraph(g) { radial = g; world.classList.toggle("radial", g); $("asmap").setAttribute("aria-pressed", !g); $("asgraph").setAttribute("aria-pressed", g); if (calm) { mix = g ? 1 : 0; place(); } }
+
+/* ---------- details ---------- */
+let typing = 0, light = false;
+function dock(name, link, meta, what, ask, r) {
+  $("dock").innerHTML = `<button class="hide" type="button" aria-label="close" id="hide">×</button><div><h3>${esc(name)}</h3>${link ? `<a href="https://github.com/${link}" target="_blank" rel="noopener noreferrer">github.com/${esc(link)}</a>` : ""}<p class="m">${esc(meta)}</p></div><div class="do"><p>${esc(what)}</p><div class="ask"><div><span></span><i></i></div><div class="acts" style="flex:none;align-self:end">${r ? `<button class="pill" type="button" id="mark">${done.has(r.n) ? "done" : "mark as done"}</button>` : ""}<button class="pill pill--solid" type="button" id="take">copy prompt</button></div></div></div>`;
+  typing = { el: $("dock").querySelector(".ask span"), text: ask, at: performance.now() }; $("hide").onclick = clear; $("take").onclick = e => copy(ask, e.currentTarget);
+  if (r) $("mark").onclick = e => { done.has(r.n) ? done.delete(r.n) : done.add(r.n); e.currentTarget.textContent = done.has(r.n) ? "done" : "mark as done"; try { if (!touring) localStorage.setItem("alan-robotics-done", JSON.stringify([...done])); } catch {} count(); };
+}
+function count() { R.forEach(r => r.el.classList.toggle("done", done.has(r.n))); const n = R.filter(r => done.has(r.n)).length; $("prog").style.setProperty("--p", n / R.length); $("prog").lastElementChild.textContent = `${n} of ${R.length} done`; }
+function show(ok, link) { world.classList.add("picked"); document.body.classList.add("open"); R.forEach(r => { r.el.classList.toggle("dim", !ok(r)); r.el.classList.toggle("hit", ok(r) && r !== sel); r.el.classList.toggle("sel", r === sel); }); S.forEach(s => s.el.classList.toggle("dim", !s.list.some(ok))); L.forEach(l => { const on = link(l); l.p.classList.toggle("on", on); l.p.classList.toggle("dim", !on); on ? l.p.setAttribute("marker-end", "url(#tip)") : l.p.removeAttribute("marker-end"); }); K.forEach(k => k.p.classList.toggle("dim", !k.s.list.some(ok))); }
+function pick(r) { sel = r; const on = new Set([r, ...r.to.map(k => by[k]), ...L.filter(l => l.b === r).map(l => l.a)]); show(q => on.has(q), l => l.a === r || l.b === r); dock(r.n, r.r, `${r.g}. license: ${r.l}`, r.j, r.p, r); }
+function pickStage(s) { sel = null; show(r => r.stage === s, l => l.a.stage === s && l.b.stage === s); dock(`${s.i + 1}. ${s.name}`, "", `${s.list.length} ${s.list.length > 1 ? "repos" : "repo"} in this step`, s.say, `teach me the ${s.name} step of robotics with ${s.list.map(r => r.n).join(", ")}, one small lesson at a time, and quiz me before we move on`); }
+function clear() { sel = null; world.classList.remove("picked"); document.body.classList.remove("open"); R.forEach(r => { r.el.classList.remove("hit", "sel"); r.el.classList.toggle("dim", light && !!r.hot); }); S.forEach(s => s.el.classList.remove("dim")); L.forEach(l => { l.p.classList.remove("on", "dim"); l.p.removeAttribute("marker-end"); }); K.forEach(k => k.p.classList.remove("dim"));
+  dock("start here", "", "point at a repo to see what it leads to", "eight steps, in order. tell claude where you are and begin", "i want to become a robotics engineer. ask what i already know, then start me on step 1"); }
+R.forEach(r => { r.el.onclick = () => { stop(); pick(r); }; r.el.onpointerenter = e => { if (e.pointerType === "mouse" && !touring && sel !== r) pick(r); }; r.el.onfocus = () => { if (!touring && r.el.matches(":focus-visible")) pick(r); }; });
+S.forEach(s => s.el.onclick = () => { stop(); pickStage(s); });
+box.onclick = e => { if (!e.target.closest("button")) { stop(); clear(); } };
+$("asmap").onclick = () => setGraph(false); $("asgraph").onclick = () => setGraph(true); $("start").onclick = () => pickStage(S[0]);
+$("laptop").onclick = e => { light = !light; e.currentTarget.setAttribute("aria-pressed", light); clear(); };
+const list = () => "i want to become a robotics engineer. here is my roadmap, in order.\ncheck my computer first, ask before you install anything, and start me on step 1.\n\n" + S.map(s => `${s.i + 1}. ${s.name}\n` + s.list.map(r => `- ${r.n}: ${r.j}. https://github.com/${r.r}`).join("\n")).join("\n\n");
+async function copy(text, b) { const was = b.dataset.was || (b.dataset.was = b.textContent), ok = t => { b.textContent = t; setTimeout(() => b.textContent = was, 1500); }; if (touring) return ok("copied"); try { await navigator.clipboard.writeText(text); ok("copied"); } catch { const a = document.createElement("textarea"); a.value = text; document.body.append(a); a.select(); const y = document.execCommand("copy"); a.remove(); ok(y ? "copied" : "select and copy"); } }
+document.querySelectorAll("[data-all]").forEach(b => b.onclick = () => copy(list(), b));
+
+/* ---------- 20 second demo: R for the 4:5 frame, T to play ---------- */
+let timers = [], touring = false; const cur = { x: 0, y: 0, a: 0, b: 0, at: 0, d: 1 };
+const at2 = (el, fx, fy) => { const b = el.getBoundingClientRect(); return [b.left + b.width * fx, b.top + b.height * fy]; };
+function stop() { if (!touring) return; timers.forEach(clearTimeout); timers = []; touring = false; document.body.classList.remove("touring"); }
+function tap() { const c = $("cur"), g = $("ring"); c.classList.add("down"); timers.push(setTimeout(() => c.classList.remove("down"), 130)); g.style.left = cur.x + "px"; g.style.top = cur.y + "px"; g.classList.remove("go"); void g.offsetWidth; g.classList.add("go"); }
+function play() {
+  stop(); setGraph(false); clear(); touring = true; document.body.classList.add("touring"); const m = document.querySelector("main").getBoundingClientRect(); cur.x = m.right - 60; cur.y = Math.min(innerHeight, m.bottom) + 40; cur.b = 0; let t = 800; const at = f => timers.push(setTimeout(f, t));
+  const go = (f, d) => at(() => Object.assign(cur, { a: [cur.x, cur.y], b: f, at: performance.now(), d })), hover = (k, d, w) => { go(() => at2(by[k].el, .62, .68), d); t += d * .8; at(() => pick(by[k])); t += d * .2 + w; }, press = (id, d, f, w) => { go(() => at2($(id), .5, .62), d); t += d; at(() => { tap(); f ? f() : $(id).click(); }); t += w; };
+  hover("PythonRobotics", 620, 850); hover("text-to-cad", 420, 850); hover("MuJoCo", 430, 880); hover("ROS 2", 440, 950); press("take", 560, 0, 560);
+  hover("RTAB-Map", 560, 780); hover("PX4", 420, 850); hover("LeRobot", 430, 850); hover("SO-ARM100", 430, 900); press("mark", 540, 0, 560);
+  press("asgraph", 640, () => { clear(); setGraph(true); }, 1150); hover("ROS 2", 560, 800); hover("SO-ARM100", 600, 700); press("all", 560, 0, 0); t = 20000; at(stop);
+}
+addEventListener("keydown", e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === "escape") { stop(); clear(); } else if (k === "r") { stop(); document.body.classList.toggle("rec"); layout(); still(); } else if (k === "t") play(); });
+
+/* ---------- dots: a robot arm, drawn the way the site draws its portrait ---------- */
+const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+const ARM = `precision highp float;uniform vec2 uN,uC;uniform float uS,uT,uG;uniform vec3 J[5];uniform vec3 Q;uniform vec3 D;
+float cap(vec3 p,vec3 a,vec3 b,float r){vec3 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.))-r;}
+float bx(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
+float cy(vec3 p,float h,float r){vec2 d=vec2(length(p.xz)-r,abs(p.y)-h);return min(max(d.x,d.y),0.)+length(max(d,0.))-.02;}
+vec2 u(vec2 a,vec2 b){return a.x<b.x?a:b;}
+vec2 map(vec3 p){vec2 d=vec2(cy(p-vec3(0.,.07,0.),.07,.56),0.);d=u(d,vec2(cy(p-vec3(0.,.3,0.),.2,.3),0.));
+ d=u(d,vec2(length(p-J[0])-.27,0.));d=u(d,vec2(cap(p,J[0],J[1],.155),0.));d=u(d,vec2(length(p-J[1])-.225,0.));d=u(d,vec2(cap(p,J[1],J[2],.125),0.));d=u(d,vec2(length(p-J[2])-.165,0.));
+ vec3 dir=normalize(J[3]-J[2]);d=u(d,vec2(cap(p,J[2],J[3],.085),0.));vec3 s=normalize(J[4]);vec3 h=p-J[3];vec3 l=vec3(dot(h,s),dot(h,dir),dot(h,cross(s,dir)));
+ d=u(d,vec2(bx(l,vec3(.25,.05,.1),.03),0.));l.x=abs(l.x)-uG;d=u(d,vec2(bx(l-vec3(0.,.19,0.),vec3(.035,.17,.075),.02),0.));
+ d=u(d,vec2(bx(p-Q,vec3(.155),.03),1.));
+ d=u(d,vec2(min(abs(dot(p-J[0],s))-.02>0.?9.:abs(length((p-J[0])-s*dot(p-J[0],s))-.285)-.03,9.),1.));
+ vec3 q=(p-D)/.62;if(length(q)<1.9){float a=sin(uT*1.3)*.09;q.xy=mat2(cos(a),-sin(a),sin(a),cos(a))*q.xy;float b=.5;q.xz=mat2(cos(b),-sin(b),sin(b),cos(b))*q.xz;vec2 e=vec2(bx(q,vec3(.33,.11,.44),.1),0.);vec3 m=vec3(abs(q.x),q.y,abs(q.z));e=u(e,vec2(cap(m,vec3(.2,.02,.25),vec3(.82,.1,.76),.055),0.));e=u(e,vec2(cy(m-vec3(.82,.13,.76),.1,.1),0.));vec3 w=m-vec3(.82,.27,.76);float an=uT*9.;w.xz=mat2(cos(an),-sin(an),sin(an),cos(an))*w.xz;e=u(e,vec2(bx(w,vec3(.56,.022,.06),.02),0.));e=u(e,vec2(length(q-vec3(0.,-.13,.36))-.13,1.));d=u(d,vec2(e.x*.62*.8,e.y));}
+ return d;}
+void main(){vec2 c=floor(gl_FragCoord.xy);vec4 o=vec4(0.);for(int k=0;k<2;k++){vec2 v=(c+.5+(float(k)-.5)*.5-uC)/uS;vec3 ro=vec3(1.1,2.0,6.4),ta=vec3(0.,1.28,0.);vec3 f=normalize(ta-ro),r=normalize(cross(f,vec3(0.,1.,0.))),w=cross(r,f),rd=normalize(f*3.1+r*v.x*1.9+w*v.y*1.9);float t=3.;vec2 h;bool hit=false;for(int i=0;i<70;i++){h=map(ro+rd*t);if(h.x<.004){hit=true;break;}t+=h.x*.92;if(t>12.)break;}
+ if(hit){vec3 p=ro+rd*t;vec2 e=vec2(.004,0.);vec3 n=normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x,map(p+e.yxy).x-map(p-e.yxy).x,map(p+e.yyx).x-map(p-e.yyx).x));float k1=max(dot(n,normalize(vec3(-.5,.75,.6))),0.),rim=pow(1.-max(dot(n,-rd),0.),2.5),ao=clamp(map(p+n*.18).x/.18,0.,1.);o+=vec4(clamp((.06+.72*k1+.2*max(n.y,0.)+.35*rim)*(.45+.55*ao),0.,1.),1.,h.y,1.)*.5;}}
+ gl_FragColor=vec4(o.r/max(o.g,.01),o.g,o.b,1.);}`;
+const DOTS = `precision highp float;uniform sampler2D T;uniform vec2 uN;uniform float uP,uI,uT;uniform vec3 uF,uD,uA;
+float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){vec2 g=gl_FragCoord.xy/uP,c=floor(g),l=fract(g)-.5;vec4 s=texture2D(T,(c+.5)/uN);float hc=h1(c),m=smoothstep(.2,.8,s.g),tn=mix(s.r,1.-s.r,uI),r=mix(.105,.47,pow(tn,.8))*m;float tw=step(.985,hc)*(.5+.5*sin(uT*1.4+hc*400.));float b=.085+.07*tw;r=max(r,b);vec3 col=mix(mix(uD,uF,.45*tw*(1.-m)),uF,m);float ac=m*step(.5,s.b/max(s.g,.01));col=mix(col,uA,ac);r=mix(r,.44,ac);
+float a=smoothstep(r+.7/uP,r-.7/uP,length(l));gl_FragColor=vec4(col*a,a);}`;
+const BAND = `precision highp float;uniform vec2 uR;uniform float uP,uT;uniform vec3 c1,c2,c3,c4,c5;float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}float fb(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<4;i++){v+=a*n(p);p=m*p;a*=.48;}return v/.93;}float b2(vec2 p){return mod(p.x*2.+p.y*3.,4.);}float by(vec2 c){vec2 a=mod(c,2.),b=mod(floor(c/2.),2.);return (4.*b2(a)+b2(b)+.5)/16.;}
+void main(){vec2 c=floor(gl_FragCoord.xy/uP),p=c*uP/uR.y*.9+11.4;float t=uT*.02;vec2 q=vec2(fb(p+vec2(0.,t)),fb(p+vec2(5.2,1.3)-t*.8)),r=vec2(fb(p+2.2*q+vec2(1.7,9.2)+t*.5),fb(p+2.2*q+vec2(8.3,2.8)-t*.4));float v=smoothstep(.34,.82,fb(p+1.9*r));v=clamp(v+.55*smoothstep(.56,.74,r.x)*v,0.,1.)*smoothstep(1.,.78,gl_FragCoord.y/uR.y);float lv=floor(v*5.+by(c));vec3 k=lv<1.5?c1:lv<2.5?c2:lv<3.5?c3:lv<4.5?c4:c5;float a=lv<.5?0.:1.;gl_FragColor=vec4(k*a,a);}`;
+const hex = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16) / 255), token = n => hex(getComputedStyle(root).getPropertyValue(n).trim());
+function gl2(cv) { let g; try { g = cv.getContext("webgl", { premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true }); } catch {} if (!g) return null; g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
+  const prog = fs => { const p = g.createProgram(), sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); g.attachShader(p, o); }; sh(g.VERTEX_SHADER, VS); sh(g.FRAGMENT_SHADER, fs); g.bindAttribLocation(p, 0, "p"); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) { console.error(g.getProgramInfoLog(p), g.getShaderInfoLog(g.getAttachedShaders(p)[1])); return null; } const m = {}; return { p, u: n => n in m ? m[n] : (m[n] = g.getUniformLocation(p, n)) }; }; return { g, prog }; }
+/* the arm picks a cube up, turns and puts it down, then brings it back */
+const V = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k), ease = u => u * u * u * (u * (u * 6 - 15) + 10), A0 = [-1.25, .16, .75], B0 = [1.3, .16, .45];
+function pose(t) {
+  const c = t / 4.6, odd = Math.floor(c) % 2, u = (c % 1) * 4.6, a = odd ? B0 : A0, b = odd ? A0 : B0, up = p => [p[0], 1.05, p[2]], k = [[0, up(a), a], [.8, a, a], [1.15, a, up(a)], [1.85, up(a), up(b)], [2.95, up(b), b], [3.65, b, b], [3.95, b, up(b)]]; let i = k.length - 1; while (k[i][0] > u) i--; const e = ease(Math.min(1, (u - k[i][0]) / ((k[i + 1] || [4.6])[0] - k[i][0]))); let h = V(k[i][1], k[i][2], e); if (i === 3) { const w = Math.atan2(h[2], h[0]); h = [Math.cos(0) * h[0], h[1] + Math.sin(e * 3.1416) * .5, h[2] + Math.sin(e * 3.1416) * .75]; }
+  const held = u > 1 && u < 3.8, grip = .165 + .11 * (u < .8 ? 1 : u < 1.05 ? 1 - ease((u - .8) / .25) : u < 3.7 ? 0 : Math.min(1, (u - 3.7) / .25)); const cube = held ? h : u <= 1 ? a : b, wrist = [h[0], h[1] + .72, h[2]], hand = [h[0], h[1] + .34, h[2]], sh = [0, .62, 0], yaw = Math.atan2(wrist[2], wrist[0]), rr = Math.hypot(wrist[0], wrist[2]), dy = wrist[1] - sh[1], l1 = 1.35, l2 = 1.25, dd = Math.min(l1 + l2 - .01, Math.hypot(rr, dy)), al = Math.atan2(dy, rr) + Math.acos(Math.min(1, (l1 * l1 + dd * dd - l2 * l2) / (2 * l1 * dd))), el = [Math.cos(yaw) * Math.cos(al) * l1, sh[1] + Math.sin(al) * l1, Math.sin(yaw) * Math.cos(al) * l1];
+  return { J: [...sh, ...el, ...wrist, ...hand, -Math.sin(yaw), 0, Math.cos(yaw)], Q: cube, grip };
+}
+const arm = (() => { const cv = $("arm"), x = gl2(cv); if (!x) return null; const { g } = x, a = x.prog(ARM), d = x.prog(DOTS); if (!a || !d) return null; const tex = g.createTexture(), fb = g.createFramebuffer(); g.bindTexture(g.TEXTURE_2D, tex); [[g.TEXTURE_MIN_FILTER, g.NEAREST], [g.TEXTURE_MAG_FILTER, g.NEAREST], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]].forEach(q => g.texParameteri(g.TEXTURE_2D, ...q)); g.bindFramebuffer(g.FRAMEBUFFER, fb); let w = 0, h = 0, P = 0, nx = 0, ny = 0;
+  return t => { const r = Math.min(2, devicePixelRatio || 1), cw = cv.clientWidth, ch = cv.clientHeight; if (!cw) return; const q = Math.round((cw < 700 ? 5 : 6) * r); if (cv.width !== Math.round(cw * r) || cv.height !== Math.round(ch * r) || q !== P) { cv.width = w = Math.round(cw * r); cv.height = h = Math.round(ch * r); P = q; nx = Math.ceil(w / P); ny = Math.ceil(h / P); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, nx, ny, 0, g.RGBA, g.UNSIGNED_BYTE, null); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, tex, 0); }
+    const o = pose(t), phone = cw < 768 && !document.body.classList.contains("rec"), rec = document.body.classList.contains("rec"); g.disable(g.BLEND); g.bindFramebuffer(g.FRAMEBUFFER, fb); g.viewport(0, 0, nx, ny); g.useProgram(a.p); g.uniform2f(a.u("uC"), nx * (phone ? .46 : rec ? .815 : .7), ny * (phone ? .2 : rec ? .5 : .43)); g.uniform1f(a.u("uS"), phone ? Math.min(ny * .43, nx * .78) : Math.min(ny * (rec ? .84 : .86), nx * .46)); g.uniform1f(a.u("uT"), t); g.uniform1f(a.u("uG"), o.grip); g.uniform3fv(a.u("J[0]"), o.J); g.uniform3fv(a.u("Q"), o.Q); g.uniform3f(a.u("D"), (phone ? 1.0 : 1.62) + Math.sin(t * .5) * .1, 2.62 + Math.sin(t * 1.1) * .07, -.6); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+    g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.useProgram(d.p); g.uniform2f(d.u("uN"), nx, ny); g.uniform1f(d.u("uP"), P); g.uniform1f(d.u("uI"), dark() ? 0 : 1); g.uniform1f(d.u("uT"), t); g.uniform3fv(d.u("uF"), dark() ? token("--fg") : token("--navy")); g.uniform3fv(d.u("uD"), token("--dot")); g.uniform3fv(d.u("uA"), token("--signal")); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); }; })();
+const band = (() => { const cv = $("band"), x = gl2(cv); if (!x) return null; const { g } = x, a = x.prog(BAND); if (!a) return null; return t => { const r = Math.min(2, devicePixelRatio || 1), w = Math.round(cv.clientWidth * r), h = Math.round(cv.clientHeight * r); if (!w) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } g.viewport(0, 0, w, h); g.useProgram(a.p); g.uniform2f(a.u("uR"), w, h); g.uniform1f(a.u("uP"), Math.max(2, Math.round(2 * r))); g.uniform1f(a.u("uT"), t); (dark() ? ["#1A1F48", "#2A3584", "#4A5CC4", "#8494EE", "#C9D1F7"] : ["#C9D1F7", "#95A5F1", "#6B7FE0", "#2D3794", "#12163E"]).forEach((c, i) => g.uniform3fv(a.u("c" + (i + 1)), hex(c))); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); }; })();
+const seen = { arm: true, band: false }, io = new IntersectionObserver(es => es.forEach(e => seen[e.target.id] = e.isIntersecting)); io.observe($("arm")); io.observe($("band"));
+function still() { if (calm) { arm && arm(2.3); band && band(12); } }
+
+/* ---------- loop ---------- */
+let last = performance.now(), drew = 0;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now; const goal = radial ? 1 : 0;
+  if (mix !== goal) { mix = Math.min(1, Math.max(0, mix + Math.sign(goal - mix) * dt / .9)); place(); }
+  if (typing) { const t = calm ? typing.text : typing.text.slice(0, Math.max(0, now - typing.at - 90) * .1); if (typing.el.textContent.length !== t.length) typing.el.textContent = t; if (t.length === typing.text.length) typing = 0; }
+  if (touring) { const c = cur; if (c.b) { const u = Math.min(1, (now - c.at) / c.d), q = ease(u), [x, y] = c.b(), dx = x - c.a[0], dy = y - c.a[1], s = Math.sin(q * 3.1416) * .07; c.x = c.a[0] + dx * q - dy * s; c.y = c.a[1] + dy * q + dx * s; } const z = Math.max(.6, document.querySelector("main").clientWidth / 1080) ; $("cur").style.transform = `translate(${c.x - 19 * z}px,${c.y - 6 * z}px) scale(${Math.min(1.1, z)})`; $("cur").style.transformOrigin = "0 0"; }
+  if (!calm && now - drew > 30) { drew = now; if (seen.arm && arm) arm(now / 1000 + 1.2); if (seen.band && band) band(now / 1000); }
+  requestAnimationFrame(frame);
+}
+const ro = new ResizeObserver(() => { if (world.clientWidth !== W) layout(); still(); }); ro.observe(box);
+layout(); count(); clear(); still(); document.fonts.ready.then(layout); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
