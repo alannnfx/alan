@@ -4,7 +4,7 @@
  * LAYOUT
  *  - The stage is the one parent. The beam (line + stand) and the portrait tile are both placed in it with
  *    left:50% and translateX(-50%), so they share the same centre line at every width.
- *  - Layers, back to front: glow, beam, cards, tile. The beam never crosses text.
+ *  - Layers, back to front: glow, cards, beam, tile.
  *  - Three rows. The middle one is flat; the outer two open like a bow tie. The slope is the tangent of the tilt, so every
  *    card lies exactly along its row, and the left half is the mirror of the right half: same tilt, same gap, same size.
  *    The outer rows move in step, the middle one sits half a card off, so gaps and cards alternate evenly.
