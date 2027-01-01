@@ -8,7 +8,8 @@ import { useEffect, useRef, useState } from "react";
 import { contact, nav, profile, about } from "../content";
 import { magnetic, charRise, reduced, lineReveal, rise } from "../motion";
 
-export default function SiteFooter() {
+/** base: "/" on other pages, so section links go back to the home page */
+export default function SiteFooter({ base = "" }: { base?: string }) {
   const vid = useRef<HTMLVideoElement>(null), word = useRef<HTMLParagraphElement>(null), h2 = useRef<HTMLHeadingElement>(null);
   const [rm, setRm] = useState(false);
   useEffect(() => setRm(reduced()), []);
@@ -32,7 +33,7 @@ export default function SiteFooter() {
           <div className="btns"><a className="btn btn--solid" data-magnetic href={contact.cta.href} {...ext}>{contact.cta.label} ↗</a><a className="btn" data-magnetic href={contact.secondary.href} {...ext}>{contact.secondary.label}</a></div></div>
       </div>
       <div className="foot__cols grid">
-        <div><span className="meta">{contact.columns.index}</span>{nav.map((n) => <a key={n.href} className="ulink" href={n.href}>{n.label}</a>)}</div>
+        <div><span className="meta">{contact.columns.index}</span>{nav.map((n) => <a key={n.href} className="ulink" href={n.href.startsWith("#") ? base + n.href : n.href}>{n.label}</a>)}</div>
         <div><span className="meta">{contact.columns.socials}</span><a className="ulink" href={profile.links.x} {...ext}>x {profile.handle}</a><a className="ulink" href={profile.links.telegram} {...ext}>telegram @Alan_Earn</a><a className="ulink" href={profile.links.telegramChannel} {...ext}>telegram channel</a></div>
         <div><span className="meta">{contact.columns.kitlink}</span><a className="ulink" href={about.kitlink.url} {...ext}>kitlink.in</a><a className="ulink" href={`mailto:${about.kitlink.email}`}>{about.kitlink.email}</a></div>
         <div className="foot__email"><span className="meta">{contact.columns.email}</span><a className="ulink" href={`mailto:${profile.links.email}`}>{profile.links.email}</a></div>

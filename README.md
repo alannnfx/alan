@@ -36,12 +36,13 @@ The nav pill that appears after the hero is the only liquid glass on the site.
 | Path | What |
 |---|---|
 | `src/content.ts` | Every string, link, work and X metric on the site |
+| `gpu/index.html`, `src/gpu/` | The gpu engineering roadmap at `/gpu/`: `content.ts` has every string and link, `figures.tsx` the eight demos, `WordField.tsx` the hero |
 | `src/motion.ts` | Smooth scroll, preloader, reveals, marquee, magnetic buttons, footer letters |
 | `src/styles/tokens.css` | Colours, type scale, grid, easing |
 | `src/styles/site.css` | All section styles |
 | `src/theme.ts` | Light / dark switch and the colours the WebGL portraits use |
 | `src/components/` | One file per section, plus `HalftonePortrait` (hero, works tile, About), `ThemeToggle` and `LiquidGlass` |
-| `tools/` | Python scripts that rebuild the halftone texture and the static fallbacks from the cutout pfp |
+| `tools/` | Python scripts that rebuild the halftone texture and the static fallbacks from the cutout pfp, and the share image for `/gpu/` |
 | `public/media/` | Fonts, pfp files, ASCII posters and loops, footer video, logos, thumbnails |
 
 Testimonials: add real client quotes to `ghostwriting.testimonials` in `src/content.ts`. The block stays hidden

@@ -6,6 +6,7 @@ import Hero from "./Hero";
 import Statement from "./Statement";
 import WorksCarousel from "./WorksCarousel";
 import Ghostwriting from "./Ghostwriting";
+import RoadmapRow from "./RoadmapRow";
 import About from "./About";
 import SiteFooter from "./SiteFooter";
 import { smoothScroll } from "../motion";
@@ -23,6 +24,7 @@ export default function Site({ skipPreloader = false }: { skipPreloader?: boolea
         <Statement />
         <WorksCarousel />
         <Ghostwriting />
+        <RoadmapRow />
         <About />
       </main>
       <SiteFooter />

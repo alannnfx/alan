@@ -36,6 +36,7 @@ export const nav = [
   { label: "work", href: "#work" },
   { label: "ghostwriting", href: "#ghostwriting" },
   { label: "about", href: "#about" },
+  { label: "gpu roadmap", href: "/gpu/" },
   { label: "contact", href: "#contact" },
 ];
 
@@ -250,6 +251,14 @@ export const ghostwriting = {
   testimonials: [
     // { quote: "[PASTE REAL CLIENT QUOTE]", name: "[NAME or 'founder, AI startup']", role: "[ROLE]" },
   ] as { quote: string; name: string; role: string }[],
+};
+
+/** Row between ghostwriting and about that opens the roadmap page. The page's own copy is in src/gpu/content.ts. */
+export const roadmap = {
+  label: "free roadmap",
+  title: "learn gpu engineering from zero",
+  text: "eight stages, a demo to play with in each one and eight small things to build",
+  href: "/gpu/",
 };
 
 export const about = {

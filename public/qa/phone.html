@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf8><title>qa</title><style>body{margin:0;background:#555;font:12px sans-serif;color:#fff}#r{display:flex;gap:10px;flex-wrap:wrap}iframe{border:0;background:#000;display:block}pre{white-space:pre-wrap;margin:4px 8px}</style><pre id=log></pre><div id=r></div>
+<script>
+const q=new URLSearchParams(location.search),w=+(q.get('w')||390),h=+(q.get('h')||844),p=q.get('p')||'/gpu/',ats=(q.get('at')||'').split(','),rm=q.get('rm'),th=q.get('th');
+if(th)localStorage.setItem('theme',th);
+const log=(t)=>document.getElementById('log').textContent+=t+'\n';
+(async()=>{let html=await(await fetch(p)).text();
+ const patch=`<script>window.onerror=(m)=>parent.log('ERROR '+m);${rm?`const _m=window.matchMedia.bind(window);window.matchMedia=(s)=>/reduced-motion: *reduce/.test(s)?{matches:true,media:s,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:_m(s);`:''}<\/script>`;
+ html=html.replace('<head>','<head>'+patch);
+ if(rm){for(const m of [...html.matchAll(/<link[^>]+href="([^"]+\.css)"[^>]*>/g)]){let c=await(await fetch(m[1])).text();html=html.replace(m[0],()=>'<style>'+c.replace(/\(prefers-reduced-motion: *reduce\)/g,'all')+'</style>');}}
+ window.log=log;
+ for(const a of ats){const f=document.createElement('iframe');f.width=w;f.height=h;f.title=a||'top';document.getElementById('r').append(f);
+  const d=f.contentDocument;
+  if(rm){d.open();d.write(html);d.close();}else f.src=p;
+  setTimeout(()=>{const W=f.contentWindow,D=W.document;const [id,off]=a.split('~');if(id){const e=D.querySelector(id.match(/^[.#]/)?id:'#'+id);if(e){const y=e.getBoundingClientRect().top+W.scrollY+(+(off||0));W.scrollTo({top:y,behavior:'instant'});setTimeout(()=>W.scrollTo({top:y,behavior:'instant'}),600);}else log('no '+id)}},1800);
+  if(a===ats[0]&&q.get('audit'))setTimeout(()=>{const W=f.contentWindow,D=W.document,E=D.documentElement;log(`page ${E.scrollWidth}x${E.scrollHeight} in ${W.innerWidth}`);
+   const bad=[];D.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.right>W.innerWidth+1||r.left<-1)&&!e.closest('.foot__word,.foot__band,svg,.navpill-wrap,.hero'))bad.push((e.className.baseVal??e.className)||e.tagName)});log('wide: '+[...new Set(bad)].slice(0,12));
+   const sm=[];D.querySelectorAll('main a,main button,main input').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height<43.5)sm.push((e.className||e.tagName)+' '+e.textContent.slice(0,14)+' '+Math.round(r.height))});log('small targets: '+[...new Set(sm)].slice(0,16).join(' | '));
+   const cut=[];D.querySelectorAll('main p,main h1,main h2,main h3,main strong,main span,main li').forEach(e=>{if(e.scrollWidth>e.clientWidth+2&&e.clientWidth&&W.getComputedStyle(e).display!=='inline')cut.push((e.className||e.tagName)+':'+e.textContent.slice(0,20))});log('clipped: '+cut.slice(0,8).join(' | '));},3500);
+ }})();
+</script>
