@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf8><title>qa</title><style>body{margin:0;background:#555;font:12px sans-serif;color:#fff}#r{display:flex;gap:10px;flex-wrap:wrap}iframe{border:0;background:#000;display:block}pre{white-space:pre-wrap;margin:4px 8px}</style><pre id=log></pre><div id=r></div>
 <script>
 const q=new URLSearchParams(location.search),w=+(q.get('w')||390),h=+(q.get('h')||844),p=q.get('p')||'/gpu/',ats=(q.get('at')||'').split(','),rm=q.get('rm'),th=q.get('th');
-if(th)localStorage.setItem('theme',th);
+if(th)localStorage.setItem('alan-theme',th);
 const log=(t)=>document.getElementById('log').textContent+=t+'\n';
 (async()=>{let html=await(await fetch(p)).text();
  const patch=`<script>window.onerror=(m)=>parent.log('ERROR '+m);${rm?`const _m=window.matchMedia.bind(window);window.matchMedia=(s)=>/reduced-motion: *reduce/.test(s)?{matches:true,media:s,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:_m(s);`:''}<\/script>`;

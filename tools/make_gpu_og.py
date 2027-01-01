@@ -12,7 +12,7 @@ def face(wght, size):
     b = io.BytesIO(); f.save(b); b.seek(0); return ImageFont.truetype(b, size)
 
 S, W, H = 2, 1200, 630
-BG, FG, MUTE, DOT, BLUE = (11, 11, 10), (236, 234, 228), (88, 86, 81), (38, 38, 36), (91, 124, 255)
+BG, FG, MUTE, DOT, BLUE = (11, 11, 10), (236, 234, 228), (118, 116, 110), (38, 38, 36), (91, 124, 255)
 im = Image.new("RGB", (W * S, H * S), BG); d = ImageDraw.Draw(im)
 head, small = face(520, 74 * S), face(430, 25 * S)
 d.text((44 * S, 30 * S), "gpu engineering, from zero", font=head, fill=FG)
@@ -34,4 +34,4 @@ for n, (px, py) in enumerate(done):
     d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S], fill=col)
 d.text((44 * S, 572 * S), "a free roadmap in eight stages", font=small, fill=FG)
 t = "alann.site/gpu"; d.text(((W - 44) * S - small.getlength(t), 572 * S), t, font=small, fill=FG)
-im.resize((W, H), Image.LANCZOS).quantize(64).save(ROOT / "public/og-gpu.png", optimize=True)
+im.resize((W, H), Image.LANCZOS).save(ROOT / "public/og-gpu.png", optimize=True)

@@ -124,9 +124,11 @@ export default function WordField({ ready, onCount, onLanes, onStep, onEnd, ref 
       let w0 = 0, h0 = 0;
       ro = new ResizeObserver(() => {
         const r = el.getBoundingClientRect(); if (Math.abs(r.width - w0) < 1 && Math.abs(r.height - h0) < 1) return;
-        w0 = r.width; h0 = r.height; const was = began;
+        w0 = r.width; h0 = r.height; const part = running && n ? done / n : -1;
         if (!layout()) return;
-        if (was || reduced()) fill(); else { paint(); if (want) api.current!.intro(); } // after a resize: show the finished word
+        if (part >= 0) { done = Math.round(part * n); at.fill(clock - 1, 0, done); wake(); } // mid-run: carry on at the new size
+        else if (began || reduced()) fill();                                                // finished: stay finished
+        else { paint(); if (want) api.current!.intro(); }
       });
       ro.observe(el);
     });

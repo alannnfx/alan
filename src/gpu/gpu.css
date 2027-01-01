@@ -8,28 +8,29 @@
 .gpu :is(h1,h2){text-wrap:balance}
 
 /* hero */
-.gh{--bar-h:72px;position:relative;min-height:max(680px,100svh);display:grid;grid-template-rows:var(--bar-h) auto minmax(0,1fr) auto}
+.gh{--bar-h:72px;position:relative;min-height:max(680px,100svh);display:grid;grid-template-rows:var(--bar-h) auto minmax(0,1fr)}
 .gh .hero__bar{padding-inline:var(--margin)}
 .gh__head{padding-top:clamp(28px,5vh,56px);align-items:end}
 .gh__head h1{grid-column:1/9;margin:0;font:var(--w-display) clamp(2.75rem,6.2vw,7rem)/.98 var(--font-sans);letter-spacing:-.05em}
 .gh__side{grid-column:9/13;display:grid;gap:20px;justify-items:start;padding-bottom:.5em}
 .gh__side p{margin:0;max-width:36ch;color:var(--fg-2);line-height:1.45}
 .gpu .pill{height:44px}
-.gw-field{position:relative;margin:clamp(16px,3vh,36px) var(--margin);min-height:clamp(200px,30vw,520px)}
+.gh__head h1 .split-line{padding-bottom:.2em;margin-bottom:-.2em}
+.gh__body{padding-block:clamp(20px,4vh,44px) clamp(28px,5vh,56px)}
+.gw-field{grid-column:1/9;position:relative;min-height:clamp(200px,30vw,520px)}
 .gw-field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.gh__strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);margin-inline:var(--margin);border-top:1px solid var(--line)}
-.gh__lanes{grid-column:1/9;display:grid;grid-template-columns:repeat(3,1fr)}
-.gh__lanes button{position:relative;display:grid;gap:2px;padding:20px 16px 22px 20px;text-align:left;font:inherit;letter-spacing:inherit;color:var(--fg-2);background:none;border:0;border-right:1px solid var(--line);cursor:pointer;transition:color var(--dur-1),background var(--dur-1)}
-.gh__lanes button:first-child{padding-left:0}
+.gh__strip{grid-column:9/13;align-self:end;display:grid}
+.gh__lanes{display:grid;border-bottom:1px solid var(--line)}
+.gh__lanes button{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:64px;padding:18px 0;text-align:left;font:inherit;letter-spacing:inherit;color:var(--mute);background:none;border:0;border-top:1px solid var(--line);cursor:pointer;transition:color var(--dur-1)}
 .gh__lanes button::before{content:"";position:absolute;inset:-1px 0 auto;height:2px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-2) var(--ease-out)}
 .gh__lanes button[aria-pressed=true]{color:var(--fg)}
 .gh__lanes button[aria-pressed=true]::before{transform:scaleX(1)}
-.gh__lanes b{font-size:var(--fs-lead);font-weight:520;letter-spacing:-.02em}
+.gh__lanes button:active{color:var(--fg-2)}
+.gh__lanes b{font-size:clamp(1.375rem,1.9vw,2rem);font-weight:520;letter-spacing:-.03em;line-height:1}
 .gh__lanes span{font-size:var(--fs-small);font-variant-numeric:tabular-nums}
-.gh__lanes button:active{background:var(--bg-2)}
-.gh__note{grid-column:9/13;padding:22px 0;display:grid;gap:8px;align-content:start}
+.gh__note{padding-top:16px;display:grid;gap:8px;align-content:start}
 .gh__note p{margin:0;font-size:var(--fs-small);line-height:1.45;color:var(--fg-2)}
-.gh__note .meta{font-size:var(--fs-meta);color:var(--mute);min-height:1.35em}
+.gh__note .meta{font-size:var(--fs-meta);color:var(--mute);min-height:2.9em}
 
 /* before you start */
 .gs,.gr,.ga{padding-block:var(--section-y);border-top:1px solid var(--line)}
@@ -222,13 +223,17 @@
   .gh{--bar-h:60px;min-height:max(600px,100svh)}
   .gh__head{row-gap:16px}
   .gh__head h1{font-size:clamp(2.4rem,11.5vw,3.25rem)}
-  .gh__head h1,.gh__side,.gh__lanes,.gh__note,.gs__body>p,.gs__body ul,.gr ol,.st__head h2,.st__head p,.ga__body p,.ga__body .pill,.ga__body .ga__note{grid-column:1/-1}
+  .gh__head h1,.gh__side,.gw-field,.gh__strip,.gs__body>p,.gs__body ul,.gr ol,.st__head h2,.st__head p,.ga__body p,.ga__body .pill,.ga__body .ga__note{grid-column:1/-1}
   .st__fig,.st__build,.st__learn,.st--right .st__fig,.st--right .st__build,.st--right .st__learn,.st--wide .st__fig,.st--wide .st__build,.st--wide .st__learn{grid-column:1/-1;grid-row:auto;padding:0}
   .st--wide .st__build{display:block}.st--wide .st__build ol{margin-top:18px}
   .gw-field{min-height:180px}
-  .gh__lanes button{padding:14px 8px 14px 12px}
-  .gh__lanes b{font-size:1rem}
-  .gh__note{padding:14px 0 20px;border-top:1px solid var(--line)}
+  .gh__body{grid-template-rows:minmax(0,1fr) auto;row-gap:16px;padding-block:20px 24px}
+  .gh__lanes{grid-template-columns:repeat(3,1fr)}
+  .gh__lanes button{flex-direction:column;justify-content:flex-start;gap:6px;padding:14px 8px 14px 12px;border-right:1px solid var(--line)}
+  .gh__lanes button:first-child{padding-left:0}
+  .gh__lanes button:last-child{border-right:0}
+  .gh__lanes b{font-size:1rem;letter-spacing:-.02em}
+  .gh__note{padding-top:12px}
   .gs__body ul{margin-top:28px}
   .gs__body li{grid-template-columns:1fr}.lk__a{grid-column:1}
   .gr li a{grid-template-columns:2rem 1fr;gap:4px 8px;padding:16px 0}.gr__b{grid-column:2;font-size:.9375rem}

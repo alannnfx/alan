@@ -31,6 +31,7 @@ function Hero() {
         <h1 ref={h1}>{hero.title[0]}<br />{hero.title[1]}</h1>
         <div className="gh__side"><p>{hero.sub}</p><a className="pill pill--solid" href={`#${stages[0].id}`}>{hero.cta}</a></div>
       </div>
+      <div className="gh__body grid">
       <WordField ref={word} ready={ready} onCount={setDots} onLanes={setLanes} onStep={onStep} onEnd={useCallback(() => setEnded(true), [])} />
       <div className="gh__strip">
         <div className="gh__lanes" role="group" aria-label={hero.lanesLabel}>
@@ -41,6 +42,7 @@ function Hero() {
           ))}
         </div>
         <div className="gh__note"><p>{hero.model}</p><p className="meta"><span ref={live} hidden={ended} />{ended && <>{dots.toLocaleString("en-US")} dots done. pick a lane count to run it again</>}</p></div>
+      </div>
       </div>
     </section>
   );
