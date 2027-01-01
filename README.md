@@ -1,6 +1,6 @@
 # alan
 
-Portfolio of alan (@alannnfx): building in AI.
+Portfolio of alan (@alannnfx): building in AI
 
 Live: https://alann.site
 
