@@ -1,6 +1,22 @@
 <!doctype html><meta charset=utf8><title>qa</title><style>body{margin:0;background:#555;font:12px sans-serif;color:#fff}#r{display:flex;gap:10px;flex-wrap:wrap}iframe{border:0;background:#000;display:block}pre{white-space:pre-wrap;margin:4px 8px}</style><pre id=log></pre><div id=r aria-hidden=true></div>
 <script>
-const q=new URLSearchParams(location.search),w=+(q.get('w')||390),h=+(q.get('h')||844),p=q.get('p')||'/gpu/',ats=(q.get('at')||'').split(','),rm=q.get('rm'),th=q.get('th');
+const SC=[
+'w=1440&h=900&z=0.48&at=patterns,measure,ai,many',
+'w=1440&h=900&z=0.48&at=route,.ga,.foot,parallel~500',
+'w=1440&h=900&z=0.48&th=dark&at=,parallel,measure,ai',
+'w=820&h=1180&z=0.5&th=dark&at=,route,kernel,ai',
+'w=390&h=844&th=light&at=,start,route&audit=1',
+'w=390&h=844&at=parallel,chip,kernel',
+'w=390&h=844&at=memory,patterns,measure',
+'w=390&h=844&at=ai,many,.ga',
+'w=390&h=844&th=dark&at=parallel~700,.foot,chip~700',
+'w=1440&h=900&z=0.48&rm=1&th=light&at=,parallel,patterns,many',
+'w=1440&h=900&z=0.48&p=/&at=,.rmap~-300,.foot,about',
+'w=390&h=844&p=/&at=,.rmap~-300,.foot&audit=1',
+'w=320&h=640&at=,parallel,measure,many&audit=1'];
+let k=+(new URLSearchParams(location.search).get('s')??-1);
+addEventListener('keydown',e=>{const n=/^[0-9]$/.test(e.key)?+e.key:'abcd'.indexOf(e.key)>=0?10+'abcd'.indexOf(e.key):-1;if(SC[n])location.href='?s='+n});
+const q=new URLSearchParams(k>=0?SC[k]:location.search),w=+(q.get('w')||390),h=+(q.get('h')||844),p=q.get('p')||'/gpu/',ats=(q.get('at')||'').split(','),rm=q.get('rm'),th=q.get('th');
 if(th)localStorage.setItem('alan-theme',th);
 if(q.get('z'))document.getElementById('r').style.zoom=q.get('z');
 const log=(t)=>document.getElementById('log').textContent+=t+'\n';

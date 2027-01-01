@@ -15,7 +15,7 @@
 .gh__side{grid-column:9/13;display:grid;gap:20px;justify-items:start;padding-bottom:.5em}
 .gh__side p{margin:0;max-width:36ch;color:var(--fg-2);line-height:1.45}
 .gpu .pill{height:44px}
-.gh__head h1 .split-line{padding-bottom:.2em;margin-bottom:-.2em}
+body .split-line{padding-bottom:.2em;margin-bottom:-.2em}
 .gh__body{padding-block:clamp(20px,4vh,44px) clamp(28px,5vh,56px)}
 .gw-field{grid-column:1/9;position:relative;min-height:clamp(200px,30vw,520px)}
 .gw-field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
