@@ -22,7 +22,7 @@ the system setting until a visitor picks one, then remembers it.
 - What i cover: three topics, then the launches by topic in a 4 x 2 grid
 - How i post: copy, a checklist and a soft panel with a stack of real launches
 - What i posted lately: a rail of post cards
-- Projects: one section per project, each with its own link, like alann.site/#games and alann.site/#gpu-engineering
+- Projects: one section per project, each with its own link, like alann.site/#games, alann.site/#aaa-games and alann.site/#gpu-engineering
 - About (the same portrait), then a bone footer with the giant serif
   `alan` wordmark and an engraved crowd video
 

@@ -38,6 +38,23 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: "aaa-games",
+    cards: [
+      {
+        label: "free guide",
+        title: "how i build AAA browser games with Opus 5.6",
+        text: "12 GitHub repos, the 14 terms i put in the prompt and the same frame of INFERNO from wireframe to final. point at a repo to see what it does in the game",
+        built: "every repo comes with a prompt you can paste into claude code",
+        image: "/media/projects/aaa-games.webp",
+        seed: 4.7,
+        buttons: [
+          { text: "open the guide", url: "/aaa-games/" }, // the page lives in public/aaa-games/index.html
+          { text: "jump to the repos", url: "/aaa-games/#map" },
+        ],
+      },
+    ],
+  },
+  {
     id: "robotics",
     cards: [
       {
